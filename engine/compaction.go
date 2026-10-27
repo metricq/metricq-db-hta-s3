@@ -1296,6 +1296,12 @@ func (e *Engine) prepareCompaction(ctx context.Context, job CompactionJob, repla
 		return manifest{}, err
 	}
 	pages := 0
+	movedData := make(map[string]bool)
+	for _, input := range job.Inputs {
+		if !input.Index {
+			movedData[streamKey(input.Metric, input.Level)] = true
+		}
+	}
 	for metric, levels := range affected {
 		copied := make(map[int64]blob, len(next.Roots[metric]))
 		for level, ref := range next.Roots[metric] {
@@ -1307,7 +1313,10 @@ func (e *Engine) prepareCompaction(ctx context.Context, job CompactionJob, repla
 		}
 		next.rootDirty[metric] = true
 		for level, repl := range levels {
-			p.metric, p.level = metric, level
+			p.metric, p.level, p.cause = metric, level, "compaction_relocation"
+			if movedData[streamKey(metric, level)] {
+				p.cause = "compaction_data"
+			}
 			edges, err := e.replaceHistorical(ctx, next.Roots[metric][level], repl, p, used, &pages)
 			if err != nil {
 				return manifest{}, err
@@ -1341,6 +1350,7 @@ func (e *Engine) prepareCompaction(ctx context.Context, job CompactionJob, repla
 			return manifest{}, err
 		}
 		e.metrics.CompactionWriteBytes.Add(float64(p.buf.Len()))
+		p.countWrites(e.metrics)
 		if e.sharedNodes != nil {
 			for ref, node := range p.nodes {
 				e.sharedNodes.add(ref, node)

@@ -304,6 +304,12 @@ func TestRepackCutsStreamsIntoFullObjects(t *testing.T) {
 		t.Logf("%s: sections in KiB %v", name, layout)
 	}
 	checkCatalog(t, e)
+	// Index page writes are counted by cause.
+	for _, cause := range []string{"checkpoint", "compaction_data"} {
+		if metricValue(t, e.metrics.IndexWrittenBytes.WithLabelValues(cause, "leaf")) == 0 {
+			t.Errorf("no index leaf bytes counted for %s", cause)
+		}
+	}
 	// Index page reads are counted by purpose.
 	for _, reader := range []string{"repack_start", "publish"} {
 		var n float64

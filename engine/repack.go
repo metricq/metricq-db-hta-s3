@@ -29,6 +29,15 @@ const (
 // Tests of small databases set it to zero.
 var repackMergeWait = 30 * time.Minute
 
+// repackIndexMinAge keeps young index packs out of repacking. Most of their
+// live pages are rightmost paths and roots that the next checkpoints and
+// jobs replace anyway: relocated, they were rewritten with their ancestors
+// into a new pack that decayed as fast, about 38 % of the index bytes written
+// on the development database. After waiting, those pages are dead and a
+// pack without live pages is deleted without copying; what is still live is
+// mostly stable. Tests of small databases set it to zero.
+var repackIndexMinAge = 2 * time.Hour
+
 // repackFill is the share of an output object a repack job gathers before
 // it runs: its output is then nearly full and never a candidate again.
 const repackFillPercent = 75
@@ -213,6 +222,10 @@ func (e *Engine) selectRepack(ctx context.Context, snapshot *Engine, options Com
 			indexOnly = indexOnly && b.Index
 		}
 		if indexOnly {
+			if time.Now().UnixNano()-o.Created < int64(repackIndexMinAge) {
+				previous = c.Key
+				return true
+			}
 			// Every job and checkpoint replaces index pages, so index packs
 			// rank first by dead fraction. Taken first, their pages would fill
 			// the job and starve the data merges; they join after the data.

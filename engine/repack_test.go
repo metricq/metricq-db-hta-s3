@@ -481,3 +481,44 @@ func TestFailedJobDropsOnlyItsLayouts(t *testing.T) {
 		t.Fatalf("%v drops counted", n)
 	}
 }
+
+// Young index packs stay out of repacking: their pages are mostly rightmost
+// paths that later checkpoints replace. Once old enough they are repacked.
+func TestRepackLeavesYoungIndexPacks(t *testing.T) {
+	previousAge, previousWait := repackIndexMinAge, repackMergeWait
+	defer func() { repackIndexMinAge, repackMergeWait = previousAge, previousWait }()
+	repackMergeWait = 0
+	f := newHoldFixture(t)
+	for i := 0; i < 12; i++ {
+		f.ingest("x", 40)
+		f.ingest("y", 40)
+		f.now = f.now.Add(2 * time.Hour)
+		f.flush()
+	}
+	indexInputs := func() int {
+		options := f.e.options.CompactionOptions.defaults()
+		f.e.mu.Lock()
+		snapshot := &Engine{store: f.e.store, options: f.e.options, metrics: f.e.metrics, state: cloneMaintenanceManifest(f.e.committed), sharedNodes: f.e.sharedNodes, sharedCatalog: f.e.sharedCatalog, nodeReadLimit: repackNodeReads, catalogReadBudget: compactionCatalogBudget}
+		f.e.mu.Unlock()
+		f.e.repackCursor, f.e.repackStreamCursor = "", ""
+		inputs, _, err := f.e.selectRepack(f.ctx, snapshot, options, maxCompactionObjects, time.Now().UnixNano())
+		if err != nil {
+			t.Fatal(err)
+		}
+		n := 0
+		for _, b := range inputs {
+			if b.Index {
+				n++
+			}
+		}
+		return n
+	}
+	repackIndexMinAge = time.Hour
+	if n := indexInputs(); n != 0 {
+		t.Fatalf("young index packs selected: %d pages", n)
+	}
+	repackIndexMinAge = 0
+	if indexInputs() == 0 {
+		t.Fatal("old dirty index packs not selected")
+	}
+}

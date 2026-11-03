@@ -162,8 +162,17 @@ They are therefore only noted during the pass. After the data, a job takes
 dirty index packs as filler while it has room, up to a quarter of its blocks.
 Clean, small index packs only gather in a job of index packs alone, which
 runs after a complete pass when eight have accumulated or one is dirty; this
-bounds their number without moving them in every job. Index packs of hundreds of small pages, which packing cannot
-grow much, are start objects only when dirty.
+bounds their number without moving them in every job. Index packs of
+hundreds of small pages, which packing cannot grow much, are start objects
+only when dirty.
+
+Index packs younger than two hours are not repacked at all. Most of their
+live pages are rightmost paths and roots that the next checkpoints and jobs
+replace anyway. Relocated early, each such page was rewritten together with
+its ancestors into a new pack that decayed just as fast: on the development
+database this made up 38 % of the index bytes written. After two hours most
+of those pages are dead, a pack without live pages is deleted without
+copying, and what is still live is mostly stable.
 
 **When a job runs.** A job gathers start objects, due merges from the stream
 walk and index packs up to the job limits (`compaction_job_max_bytes` and

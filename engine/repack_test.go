@@ -522,3 +522,41 @@ func TestRepackLeavesYoungIndexPacks(t *testing.T) {
 		t.Fatal("old dirty index packs not selected")
 	}
 }
+
+// A checkpoint holds mu while it updates the layouts under layoutMu, so
+// planning must never wait for mu while it holds layoutMu: that deadlocked
+// ingestion, checkpoints and compaction on the development database.
+func TestRepackPlanDoesNotHoldLayoutLockForMu(t *testing.T) {
+	f := newHoldFixture(t)
+	for i := 0; i < 3; i++ {
+		f.ingest("x", maxDataBlockRecords)
+		f.now = f.now.Add(2 * time.Hour)
+		f.flush()
+	}
+	options := f.e.options.CompactionOptions.defaults()
+	f.e.mu.Lock()
+	snapshot := &Engine{store: f.e.store, options: f.e.options, metrics: f.e.metrics, state: cloneMaintenanceManifest(f.e.committed), sharedNodes: f.e.sharedNodes}
+	// Hold mu like a checkpoint committing, while a plan reads the stream.
+	done := make(chan error, 1)
+	go func() {
+		_, err := f.e.repackStreamPlan(f.ctx, snapshot, options, "x", 0)
+		done <- err
+	}()
+	time.Sleep(200 * time.Millisecond)
+	// The checkpoint now takes layoutMu: it must get it.
+	acquired := false
+	for deadline := time.Now().Add(time.Second); time.Now().Before(deadline); time.Sleep(10 * time.Millisecond) {
+		if f.e.layoutMu.TryLock() {
+			acquired = true
+			f.e.layoutMu.Unlock()
+			break
+		}
+	}
+	f.e.mu.Unlock()
+	if err := <-done; err != nil {
+		t.Fatal(err)
+	}
+	if !acquired {
+		t.Fatal("planning held layoutMu while waiting for mu")
+	}
+}

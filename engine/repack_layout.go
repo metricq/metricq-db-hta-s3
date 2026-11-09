@@ -410,6 +410,18 @@ func (e *Engine) repackStreamPlan(ctx context.Context, snapshot *Engine, options
 		}
 	}
 	e.noteCuts(cuts)
+	// A checkpoint may have committed since the snapshot, and its layout
+	// update found no layout: a layout of this older snapshot would miss it.
+	// Read the committed root before taking layoutMu: checkpoints hold mu
+	// while they take layoutMu, so taking mu inside layoutMu deadlocks. A
+	// checkpoint committing between this read and the store below finds the
+	// stored layout at another root and drops it.
+	var committed blob
+	if !known {
+		e.mu.Lock()
+		committed = e.committed.Roots[metric][level]
+		e.mu.Unlock()
+	}
 	e.layoutMu.Lock()
 	defer e.layoutMu.Unlock()
 	if current, ok := e.repackAfter[key]; prefix != nil && (!ok || current.after < prefix.after) {
@@ -424,12 +436,7 @@ func (e *Engine) repackStreamPlan(ctx context.Context, snapshot *Engine, options
 			return out, nil
 		}
 	} else {
-		// A checkpoint may have committed meanwhile, and its layout update
-		// found no layout: a layout of this older snapshot would miss it.
-		e.mu.Lock()
-		current := e.committed.Roots[metric][level]
-		e.mu.Unlock()
-		if current != root {
+		if committed != root {
 			return out, nil
 		}
 		if e.repackLayouts == nil {

@@ -2,6 +2,7 @@ package engine
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"math"
 	"path"
@@ -558,5 +559,20 @@ func TestRepackPlanDoesNotHoldLayoutLockForMu(t *testing.T) {
 	}
 	if !acquired {
 		t.Fatal("planning held layoutMu while waiting for mu")
+	}
+}
+
+// Publication may rewrite as many index pages as a job may read, which
+// grows with the job's block limit; beyond that it fails with errIndexBudget,
+// which shrinks later jobs like the catalog budget.
+func TestReplaceHistoricalPageBound(t *testing.T) {
+	e := &Engine{options: Options{CompactionOptions: CompactionOptions{JobMaxBlocks: 4096}}}
+	limit := e.options.CompactionOptions.defaults().jobIndexReads()
+	if limit <= 4096 {
+		t.Fatalf("bound %d does not grow with the job's block limit", limit)
+	}
+	pages := limit
+	if _, err := e.replaceHistorical(context.Background(), blob{}, nil, &pack{}, nil, &pages); !errors.Is(err, errIndexBudget) {
+		t.Fatalf("over the bound: %v", err)
 	}
 }

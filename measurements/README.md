@@ -33,3 +33,5 @@ output paths point into this directory.
 | [binary-block-codec.md](binary-block-codec.md) | Versioned binary data/index codecs, CPU/allocation benchmarks and S3 compaction comparison |
 | [perf-2026-10-07.md](perf-2026-10-07.md) | Catch-up and chunked ingest rates; dissertation query matrix on the converged development database; single aggregates before and after index aggregates |
 | [perf-2026-10-14.md](perf-2026-10-14.md) | The same ingest and query measurements after the compaction redesign (repack, merge-and-cut into full objects) |
+| [raw-burst-2026-11-23.md](raw-burst-2026-11-23.md) | One day of raw data for 1000 metrics requested at once: duration, and the wait of interactive queries behind it |
+| [pika-blocklist-2026-11-25.md](pika-blocklist-2026-11-25.md) | pika-server's nightly MetricQ availability check: 1102 two-second aggregates, partition by partition |

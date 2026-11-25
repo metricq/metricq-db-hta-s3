@@ -69,6 +69,8 @@ func run() error {
 	buildInfo.WithLabelValues(version, runtime.Version()).Set(1)
 	metrics := engine.NewMetrics(labelled)
 	metrics.Config.WithLabelValues("ingest_prefetch").Set(float64(cfg.Prefetch))
+	metrics.Config.WithLabelValues("history_concurrency").Set(float64(cfg.History))
+	metrics.Config.WithLabelValues("s3_get_delay_seconds").Set(cfg.S3.GetDelay.Seconds())
 	var mu sync.RWMutex
 	var dbEngine *engine.Engine
 	mapping := map[string]string{}
@@ -110,6 +112,10 @@ func run() error {
 	if cfg.Prefetch > 0 {
 		db.Prefetch = cfg.Prefetch
 	}
+	// Each consumer serves one history request at a time. Queries hold no
+	// engine lock while they read, so more consumers overlap their S3 waits;
+	// query_memory_bytes still bounds what they decode together.
+	db.HistoryPrefetch = cfg.History
 	// The engine rejects larger responses already; this keeps the transport
 	// from publishing anything the broker would refuse.
 	db.MaxHistoryReplyBytes = cfg.Engine.QueryMaxResponseBytes

@@ -13,6 +13,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"time"
 
 	"github.com/metricq/metricq-db-hta-s3/engine"
 	"github.com/metricq/metricq-db-hta-s3/storage"
@@ -28,6 +29,7 @@ type localConfig struct {
 	Token    string           `json:"token"`
 	Listen   string           `json:"metrics_listen"`
 	Prefetch int              `json:"ingest_prefetch"`
+	History  int              `json:"history_concurrency"`
 	Pprof    bool             `json:"pprof"`
 	S3       storage.S3Config `json:"s3"`
 	Engine   engine.Options   `json:"engine"`
@@ -40,6 +42,7 @@ func defaultConfig() localConfig {
 	cfg.Token = "db-hta-s3"
 	cfg.Listen = "127.0.0.1:9090"
 	cfg.Prefetch = 400
+	cfg.History = 32
 	cfg.Engine.WALDirectory = "/var/lib/metricq-db-hta-s3/wal"
 	cfg.Engine.CheckpointAppendOnlyAggregates = true
 	cfg.Engine.HoldMaxAgeSeconds = 3600
@@ -93,6 +96,7 @@ func parseOptions(args []string, getenv func(string) string, stderr io.Writer) (
 		return err
 	})
 	def("ingest-prefetch", "AMQP data prefetch; deliveries of one batch share a WAL fsync (default 400, as metricq-go and the file database)", func(v string) error { return setInt(&cfg.Prefetch, v) })
+	def("history-concurrency", "history requests served at once; while some wait for S3, others use the CPU (default 32)", func(v string) error { return setInt(&cfg.History, v) })
 	def("wal-dir", "local WAL directory on durable storage (default /var/lib/metricq-db-hta-s3/wal)", func(v string) error { cfg.Engine.WALDirectory = v; return nil })
 	def("s3-bucket", "S3 bucket", func(v string) error { cfg.S3.Bucket = v; return nil })
 	def("s3-prefix", "key prefix inside the bucket; one database per prefix", func(v string) error { cfg.S3.Prefix = v; return nil })
@@ -101,6 +105,11 @@ func parseOptions(args []string, getenv func(string) string, stderr io.Writer) (
 	def("s3-path-style", "use path-style bucket addressing (true for most non-AWS endpoints)", func(v string) error {
 		b, err := strconv.ParseBool(v)
 		cfg.S3.PathStyle = b
+		return err
+	})
+	def("s3-get-delay", "extra latency added to every S3 GET, e.g. 20ms; for testing against a slower store (default 0)", func(v string) error {
+		d, err := time.ParseDuration(v)
+		cfg.S3.GetDelay = d
 		return err
 	})
 	for _, d := range defs {
@@ -163,6 +172,9 @@ func parseOptions(args []string, getenv func(string) string, stderr io.Writer) (
 	}
 	if cfg.Token == "" {
 		return o, errors.New("--token must not be empty")
+	}
+	if cfg.History < 1 {
+		return o, errors.New("--history-concurrency must be at least 1")
 	}
 	if cfg.S3.Bucket == "" {
 		return o, errors.New("--s3-bucket (or METRICQ_S3_BUCKET) is required")

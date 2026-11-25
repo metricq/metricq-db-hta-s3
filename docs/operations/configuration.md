@@ -21,12 +21,14 @@ manager ([Deployment](deployment.md#2-register-the-database-with-the-manager)).
 | `-v`, `--verbosity` | `METRICQ_VERBOSITY` | `warning` | `debug`, `info`, `warning`, `error` |
 | `--metrics-listen` | `METRICQ_METRICS_LISTEN` | `127.0.0.1:9090` | Address of `/metrics` and `/readyz` |
 | `--ingest-prefetch` | `METRICQ_INGEST_PREFETCH` | `400` | AMQP data prefetch = largest group-commit batch |
+| `--history-concurrency` | `METRICQ_HISTORY_CONCURRENCY` | `32` | History requests served at once; requests waiting for S3 overlap |
 | `--wal-dir` | `METRICQ_WAL_DIR` | `/var/lib/metricq-db-hta-s3/wal` | WAL directory on durable local storage |
 | `--s3-bucket` | `METRICQ_S3_BUCKET` | — (required) | Bucket |
 | `--s3-prefix` | `METRICQ_S3_PREFIX` | empty | Key prefix of this database (exclusive) |
 | `--s3-endpoint` | `METRICQ_S3_ENDPOINT` | AWS | Endpoint URL, `http(s)://host[:port]` |
 | `--s3-region` | `METRICQ_S3_REGION` | `us-east-1` | Region |
 | `--s3-path-style` | `METRICQ_S3_PATH_STYLE` | `false` | Path-style addressing (most non-AWS endpoints) |
+| `--s3-get-delay` | `METRICQ_S3_GET_DELAY` | `0` | Extra latency per GET, e.g. `20ms`; testing only, to measure against a slower store |
 | `--config` | `METRICQ_CONFIG` | none | JSON configuration file |
 | `--version` | | | Print version and exit |
 
@@ -53,6 +55,7 @@ integers. Option names start with the area they affect: `wal_`,
   "metrics_listen": "127.0.0.1:9090",
   "pprof": false,
   "ingest_prefetch": 400,
+  "history_concurrency": 32,
   "s3": {
     "bucket": "metricq",
     "prefix": "db-hta-s3",
@@ -99,6 +102,7 @@ integers. Option names start with the area they affect: `wal_`,
 | `metrics_listen` | `--metrics-listen` | Prometheus endpoint address |
 | `pprof` | `--pprof` | Serve Go profiles under `/debug/pprof/` on the metrics address (default false; trusted networks only, see [monitoring](monitoring.md#profiling)) |
 | `ingest_prefetch` | `--ingest-prefetch` | AMQP data prefetch |
+| `history_concurrency` | `--history-concurrency` | History requests served at once |
 | `s3.bucket`, `s3.prefix`, `s3.endpoint`, `s3.region`, `s3.path_style` | `--s3-*` | Object store location |
 
 ### Engine options

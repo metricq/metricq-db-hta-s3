@@ -37,6 +37,16 @@ so the dashboard draws them next to the measured values.
 - **`ingest_memory_limit_bytes`** — memory for records not yet in blocks. Reaching it
   refuses deliveries (backpressure) until a checkpoint frees memory.
 
+### Queries
+
+- **`history_concurrency`** — history requests served at once (one AMQP
+  consumer each). A query spends most of its time waiting for S3 GETs and
+  holds no engine lock meanwhile, so more consumers overlap those waits.
+  Too few: requests queue behind each other, and a burst of many requests
+  delays every interactive query behind it. Too many: no gain once the CPU
+  is busy; `query_memory_bytes` bounds the memory of concurrent queries
+  either way. Measured in `measurements/history-concurrency-2026-11-25.md`.
+
 ### WAL
 
 - **`wal_target_bytes`** — a checkpoint starts when the active segment reaches

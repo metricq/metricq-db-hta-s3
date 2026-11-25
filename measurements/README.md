@@ -35,3 +35,4 @@ output paths point into this directory.
 | [perf-2026-10-14.md](perf-2026-10-14.md) | The same ingest and query measurements after the compaction redesign (repack, merge-and-cut into full objects) |
 | [raw-burst-2026-11-23.md](raw-burst-2026-11-23.md) | One day of raw data for 1000 metrics requested at once: duration, and the wait of interactive queries behind it |
 | [pika-blocklist-2026-11-25.md](pika-blocklist-2026-11-25.md) | pika-server's nightly MetricQ availability check: 1102 two-second aggregates, partition by partition |
+| [history-concurrency-2026-11-25.md](history-concurrency-2026-11-25.md) | Both bursts with 8, 32 and 64 concurrent history requests, with and without 20 ms added per S3 GET |

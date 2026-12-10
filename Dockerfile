@@ -4,9 +4,9 @@
 #   docker build -t metricq-db-hta-s3 .
 #   docker build --build-arg VERSION=1.2.3 -t metricq-db-hta-s3 .
 
-ARG GO_VERSION=1.25
-
-FROM golang:${GO_VERSION} AS build
+# The Go version is a literal tag so that Dependabot (docker ecosystem) can bump it;
+# keep it at or above the go directive of go.mod.
+FROM golang:1.26 AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
@@ -15,7 +15,7 @@ ARG VERSION=dev
 RUN CGO_ENABLED=0 go build -trimpath -ldflags "-s -w -X main.version=${VERSION}" \
       -o /out/ ./cmd/metricq-db-hta-s3 ./cmd/metricq-db-hta-s3-wal-repair
 
-FROM debian:bookworm-slim
+FROM debian:trixie-slim
 RUN apt-get update \
     && apt-get install -y --no-install-recommends ca-certificates \
     && rm -rf /var/lib/apt/lists/* \

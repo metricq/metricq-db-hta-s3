@@ -4,7 +4,7 @@
 #   docker build -t metricq-db-hta-s3 .
 #   docker build --build-arg VERSION=1.2.3 -t metricq-db-hta-s3 .
 
-ARG GO_VERSION=1.25
+ARG GO_VERSION=1.26
 
 FROM golang:${GO_VERSION} AS build
 WORKDIR /src

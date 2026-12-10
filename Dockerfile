@@ -4,9 +4,9 @@
 #   docker build -t metricq-db-hta-s3 .
 #   docker build --build-arg VERSION=1.2.3 -t metricq-db-hta-s3 .
 
-ARG GO_VERSION=1.26
-
-FROM golang:${GO_VERSION} AS build
+# The Go version is a literal tag so that Dependabot (docker ecosystem) can bump it;
+# keep it at or above the go directive of go.mod.
+FROM golang:1.26 AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download

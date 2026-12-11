@@ -1,0 +1,4 @@
+metricq_db_query_errors_total{token="db-hta-s3-dummy"} 0
+metricq_db_query_requests_total{token="db-hta-s3-dummy"} 0
+metricq_db_store_requests_total{kind="data",op="range",token="db-hta-s3-dummy"} 91073
+metricq_db_store_requests_total{kind="index",op="range",token="db-hta-s3-dummy"} 1.643659e+06

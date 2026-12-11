@@ -88,6 +88,23 @@ type pack struct {
 	metric      string
 	level       int64
 	nodes       map[blob]indexNode // decoded pages, only when requested
+	// cause names why pages are written, for the index write statistic;
+	// written counts them per cause and page kind until the pack is stored.
+	cause   string
+	written map[[2]string]indexWrites
+}
+
+type indexWrites struct{ bytes, pages, entries int64 }
+
+// countWrites adds the pages written into the pack to the index write
+// statistic, once it is stored.
+func (p *pack) countWrites(m *Metrics) {
+	for k, w := range p.written {
+		m.IndexWrittenBytes.WithLabelValues(k[0], k[1]).Add(float64(w.bytes))
+		m.IndexWrittenPages.WithLabelValues(k[0], k[1]).Add(float64(w.pages))
+		m.IndexWrittenEntries.WithLabelValues(k[0], k[1]).Add(float64(w.entries))
+	}
+	p.written = nil
 }
 
 func newPack(prefix string) (*pack, error) {
@@ -213,6 +230,20 @@ func writeNode(p *pack, n indexNode) (indexEntry, error) {
 		return indexEntry{}, err
 	}
 	edge := edgeTo(n, p.add(b))
+	if p.cause != "" {
+		kind := "inner"
+		if n.Leaf {
+			kind = "leaf"
+		}
+		if p.written == nil {
+			p.written = make(map[[2]string]indexWrites)
+		}
+		w := p.written[[2]string{p.cause, kind}]
+		w.bytes += int64(len(b))
+		w.pages++
+		w.entries += int64(len(n.Entries))
+		p.written[[2]string{p.cause, kind}] = w
+	}
 	if p.nodes != nil {
 		p.nodes[edge.Blob] = indexNode{Leaf: n.Leaf, Entries: append([]indexEntry(nil), n.Entries...)}
 	}

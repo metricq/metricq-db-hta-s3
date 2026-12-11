@@ -1,0 +1,5 @@
+services:
+  db-hta-s3-dummy:
+    environment:
+      METRICQ_HISTORY_CONCURRENCY: ${HC}
+      METRICQ_S3_GET_DELAY: ${GD}

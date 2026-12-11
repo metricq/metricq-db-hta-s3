@@ -1,0 +1,783 @@
+# HELP go_gc_duration_seconds A summary of the wall-time pause (stop-the-world) duration in garbage collection cycles.
+# TYPE go_gc_duration_seconds summary
+go_gc_duration_seconds{token="db-hta-s3-dummy",quantile="0"} 5.7758e-05
+go_gc_duration_seconds{token="db-hta-s3-dummy",quantile="0.25"} 9.551e-05
+go_gc_duration_seconds{token="db-hta-s3-dummy",quantile="0.5"} 0.000115267
+go_gc_duration_seconds{token="db-hta-s3-dummy",quantile="0.75"} 0.000150634
+go_gc_duration_seconds{token="db-hta-s3-dummy",quantile="1"} 0.001159614
+go_gc_duration_seconds_sum{token="db-hta-s3-dummy"} 3.4789002350000002
+go_gc_duration_seconds_count{token="db-hta-s3-dummy"} 23704
+# HELP go_gc_gogc_percent Heap size target percentage configured by the user, otherwise 100. This value is set by the GOGC environment variable, and the runtime/debug.SetGCPercent function. Sourced from /gc/gogc:percent.
+# TYPE go_gc_gogc_percent gauge
+go_gc_gogc_percent{token="db-hta-s3-dummy"} 100
+# HELP go_gc_gomemlimit_bytes Go runtime memory limit configured by the user, otherwise math.MaxInt64. This value is set by the GOMEMLIMIT environment variable, and the runtime/debug.SetMemoryLimit function. Sourced from /gc/gomemlimit:bytes.
+# TYPE go_gc_gomemlimit_bytes gauge
+go_gc_gomemlimit_bytes{token="db-hta-s3-dummy"} 9.223372036854776e+18
+# HELP go_goroutines Number of goroutines that currently exist.
+# TYPE go_goroutines gauge
+go_goroutines{token="db-hta-s3-dummy"} 50
+# HELP go_info Information about the Go environment.
+# TYPE go_info gauge
+go_info{token="db-hta-s3-dummy",version="go1.25.14"} 1
+# HELP go_memstats_alloc_bytes Number of bytes allocated in heap and currently in use. Equals to /memory/classes/heap/objects:bytes.
+# TYPE go_memstats_alloc_bytes gauge
+go_memstats_alloc_bytes{token="db-hta-s3-dummy"} 7.02453184e+08
+# HELP go_memstats_alloc_bytes_total Total number of bytes allocated in heap until now, even if released already. Equals to /gc/heap/allocs:bytes.
+# TYPE go_memstats_alloc_bytes_total counter
+go_memstats_alloc_bytes_total{token="db-hta-s3-dummy"} 6.836592292408e+12
+# HELP go_memstats_buck_hash_sys_bytes Number of bytes used by the profiling bucket hash table. Equals to /memory/classes/profiling/buckets:bytes.
+# TYPE go_memstats_buck_hash_sys_bytes gauge
+go_memstats_buck_hash_sys_bytes{token="db-hta-s3-dummy"} 2.1359441e+07
+# HELP go_memstats_frees_total Total number of heap objects frees. Equals to /gc/heap/frees:objects + /gc/heap/tiny/allocs:objects.
+# TYPE go_memstats_frees_total counter
+go_memstats_frees_total{token="db-hta-s3-dummy"} 3.599133127e+10
+# HELP go_memstats_gc_sys_bytes Number of bytes used for garbage collection system metadata. Equals to /memory/classes/metadata/other:bytes.
+# TYPE go_memstats_gc_sys_bytes gauge
+go_memstats_gc_sys_bytes{token="db-hta-s3-dummy"} 1.198528e+07
+# HELP go_memstats_heap_alloc_bytes Number of heap bytes allocated and currently in use, same as go_memstats_alloc_bytes. Equals to /memory/classes/heap/objects:bytes.
+# TYPE go_memstats_heap_alloc_bytes gauge
+go_memstats_heap_alloc_bytes{token="db-hta-s3-dummy"} 7.02453184e+08
+# HELP go_memstats_heap_idle_bytes Number of heap bytes waiting to be used. Equals to /memory/classes/heap/released:bytes + /memory/classes/heap/free:bytes.
+# TYPE go_memstats_heap_idle_bytes gauge
+go_memstats_heap_idle_bytes{token="db-hta-s3-dummy"} 8.48044032e+08
+# HELP go_memstats_heap_inuse_bytes Number of heap bytes that are in use. Equals to /memory/classes/heap/objects:bytes + /memory/classes/heap/unused:bytes
+# TYPE go_memstats_heap_inuse_bytes gauge
+go_memstats_heap_inuse_bytes{token="db-hta-s3-dummy"} 7.4493952e+08
+# HELP go_memstats_heap_objects Number of currently allocated objects. Equals to /gc/heap/objects:objects.
+# TYPE go_memstats_heap_objects gauge
+go_memstats_heap_objects{token="db-hta-s3-dummy"} 3.478708e+06
+# HELP go_memstats_heap_released_bytes Number of heap bytes released to OS. Equals to /memory/classes/heap/released:bytes.
+# TYPE go_memstats_heap_released_bytes gauge
+go_memstats_heap_released_bytes{token="db-hta-s3-dummy"} 8.14948352e+08
+# HELP go_memstats_heap_sys_bytes Number of heap bytes obtained from system. Equals to /memory/classes/heap/objects:bytes + /memory/classes/heap/unused:bytes + /memory/classes/heap/released:bytes + /memory/classes/heap/free:bytes.
+# TYPE go_memstats_heap_sys_bytes gauge
+go_memstats_heap_sys_bytes{token="db-hta-s3-dummy"} 1.592983552e+09
+# HELP go_memstats_last_gc_time_seconds Number of seconds since 1970 of last garbage collection.
+# TYPE go_memstats_last_gc_time_seconds gauge
+go_memstats_last_gc_time_seconds{token="db-hta-s3-dummy"} 1.7956087680568702e+09
+# HELP go_memstats_mallocs_total Total number of heap objects allocated, both live and gc-ed. Semantically a counter version for go_memstats_heap_objects gauge. Equals to /gc/heap/allocs:objects + /gc/heap/tiny/allocs:objects.
+# TYPE go_memstats_mallocs_total counter
+go_memstats_mallocs_total{token="db-hta-s3-dummy"} 3.5994809978e+10
+# HELP go_memstats_mcache_inuse_bytes Number of bytes in use by mcache structures. Equals to /memory/classes/metadata/mcache/inuse:bytes.
+# TYPE go_memstats_mcache_inuse_bytes gauge
+go_memstats_mcache_inuse_bytes{token="db-hta-s3-dummy"} 19328
+# HELP go_memstats_mcache_sys_bytes Number of bytes used for mcache structures obtained from system. Equals to /memory/classes/metadata/mcache/inuse:bytes + /memory/classes/metadata/mcache/free:bytes.
+# TYPE go_memstats_mcache_sys_bytes gauge
+go_memstats_mcache_sys_bytes{token="db-hta-s3-dummy"} 31408
+# HELP go_memstats_mspan_inuse_bytes Number of bytes in use by mspan structures. Equals to /memory/classes/metadata/mspan/inuse:bytes.
+# TYPE go_memstats_mspan_inuse_bytes gauge
+go_memstats_mspan_inuse_bytes{token="db-hta-s3-dummy"} 6.6712e+06
+# HELP go_memstats_mspan_sys_bytes Number of bytes used for mspan structures obtained from system. Equals to /memory/classes/metadata/mspan/inuse:bytes + /memory/classes/metadata/mspan/free:bytes.
+# TYPE go_memstats_mspan_sys_bytes gauge
+go_memstats_mspan_sys_bytes{token="db-hta-s3-dummy"} 8.35584e+06
+# HELP go_memstats_next_gc_bytes Number of heap bytes when next garbage collection will take place. Equals to /gc/heap/goal:bytes.
+# TYPE go_memstats_next_gc_bytes gauge
+go_memstats_next_gc_bytes{token="db-hta-s3-dummy"} 7.7049853e+08
+# HELP go_memstats_other_sys_bytes Number of bytes used for other system allocations. Equals to /memory/classes/other:bytes.
+# TYPE go_memstats_other_sys_bytes gauge
+go_memstats_other_sys_bytes{token="db-hta-s3-dummy"} 3.873535e+06
+# HELP go_memstats_stack_inuse_bytes Number of bytes obtained from system for stack allocator in non-CGO environments. Equals to /memory/classes/heap/stacks:bytes.
+# TYPE go_memstats_stack_inuse_bytes gauge
+go_memstats_stack_inuse_bytes{token="db-hta-s3-dummy"} 5.046272e+06
+# HELP go_memstats_stack_sys_bytes Number of bytes obtained from system for stack allocator. Equals to /memory/classes/heap/stacks:bytes + /memory/classes/os-stacks:bytes.
+# TYPE go_memstats_stack_sys_bytes gauge
+go_memstats_stack_sys_bytes{token="db-hta-s3-dummy"} 5.046272e+06
+# HELP go_memstats_sys_bytes Number of bytes obtained from system. Equals to /memory/classes/total:byte.
+# TYPE go_memstats_sys_bytes gauge
+go_memstats_sys_bytes{token="db-hta-s3-dummy"} 1.643635328e+09
+# HELP go_sched_gomaxprocs_threads The current runtime.GOMAXPROCS setting, or the number of operating system threads that can execute user-level Go code simultaneously. Sourced from /sched/gomaxprocs:threads.
+# TYPE go_sched_gomaxprocs_threads gauge
+go_sched_gomaxprocs_threads{token="db-hta-s3-dummy"} 16
+# HELP go_threads Number of OS threads created.
+# TYPE go_threads gauge
+go_threads{token="db-hta-s3-dummy"} 24
+# HELP metricq_db_build_info Build version; value 1.
+# TYPE metricq_db_build_info gauge
+metricq_db_build_info{goversion="go1.25.14",token="db-hta-s3-dummy",version="dev"} 1
+# HELP metricq_db_catalog_rebuilds_total Catalog or candidate tree updates that rewrote the whole tree into a fresh pack.
+# TYPE metricq_db_catalog_rebuilds_total counter
+metricq_db_catalog_rebuilds_total{token="db-hta-s3-dummy",tree="candidates"} 611
+metricq_db_catalog_rebuilds_total{token="db-hta-s3-dummy",tree="catalog"} 667
+# HELP metricq_db_catalog_tree_packs Objects holding the pages of the catalog or candidate tree (inventories excluded).
+# TYPE metricq_db_catalog_tree_packs gauge
+metricq_db_catalog_tree_packs{token="db-hta-s3-dummy",tree="candidates"} 13
+metricq_db_catalog_tree_packs{token="db-hta-s3-dummy",tree="catalog"} 6
+# HELP metricq_db_catalog_tree_pages Pages of the catalog or candidate tree.
+# TYPE metricq_db_catalog_tree_pages gauge
+metricq_db_catalog_tree_pages{token="db-hta-s3-dummy",tree="candidates"} 48
+metricq_db_catalog_tree_pages{token="db-hta-s3-dummy",tree="catalog"} 77
+# HELP metricq_db_checkpoint_blocks_total Data blocks written by checkpoints; partial blocks (below 1024 records) are future compaction work.
+# TYPE metricq_db_checkpoint_blocks_total counter
+metricq_db_checkpoint_blocks_total{size="full",token="db-hta-s3-dummy"} 455441
+metricq_db_checkpoint_blocks_total{size="partial",token="db-hta-s3-dummy"} 353262
+# HELP metricq_db_checkpoint_commits_total Successful durable manifest commits.
+# TYPE metricq_db_checkpoint_commits_total counter
+metricq_db_checkpoint_commits_total{token="db-hta-s3-dummy"} 11125
+# HELP metricq_db_checkpoint_errors_total Failed object-store commits.
+# TYPE metricq_db_checkpoint_errors_total counter
+metricq_db_checkpoint_errors_total{token="db-hta-s3-dummy"} 0
+# HELP metricq_db_checkpoint_last_timestamp_seconds Unix time of last successful object-store commit.
+# TYPE metricq_db_checkpoint_last_timestamp_seconds gauge
+metricq_db_checkpoint_last_timestamp_seconds{token="db-hta-s3-dummy"} 1.7956088072718008e+09
+# HELP metricq_db_checkpoint_metadata_pages_total Immutable metadata pages encoded, including failed publication attempts.
+# TYPE metricq_db_checkpoint_metadata_pages_total counter
+metricq_db_checkpoint_metadata_pages_total{kind="held-inventory",token="db-hta-s3-dummy"} 22412
+metricq_db_checkpoint_metadata_pages_total{kind="held-watermarks",token="db-hta-s3-dummy"} 130855
+metricq_db_checkpoint_metadata_pages_total{kind="roots",token="db-hta-s3-dummy"} 836488
+metricq_db_checkpoint_metadata_pages_total{kind="state",token="db-hta-s3-dummy"} 2.836875e+06
+# HELP metricq_db_checkpoint_object_bytes_total Uploaded compressed data bytes.
+# TYPE metricq_db_checkpoint_object_bytes_total counter
+metricq_db_checkpoint_object_bytes_total{token="db-hta-s3-dummy"} 7.931365798e+09
+# HELP metricq_db_checkpoint_objects_total Successfully uploaded data objects including retried uploads.
+# TYPE metricq_db_checkpoint_objects_total counter
+metricq_db_checkpoint_objects_total{token="db-hta-s3-dummy"} 33374
+# HELP metricq_db_checkpoint_pinned_index_entries Index entries of rightmost paths kept in memory for checkpoints.
+# TYPE metricq_db_checkpoint_pinned_index_entries gauge
+metricq_db_checkpoint_pinned_index_entries{token="db-hta-s3-dummy"} 125275
+# HELP metricq_db_checkpoint_records_total Aggregated records written to data blocks by checkpoints.
+# TYPE metricq_db_checkpoint_records_total counter
+metricq_db_checkpoint_records_total{token="db-hta-s3-dummy"} 4.79441004e+08
+# HELP metricq_db_checkpoint_seconds Object and manifest commit latency.
+# TYPE metricq_db_checkpoint_seconds histogram
+metricq_db_checkpoint_seconds_bucket{token="db-hta-s3-dummy",le="0.0001"} 0
+metricq_db_checkpoint_seconds_bucket{token="db-hta-s3-dummy",le="0.0004"} 0
+metricq_db_checkpoint_seconds_bucket{token="db-hta-s3-dummy",le="0.0016"} 0
+metricq_db_checkpoint_seconds_bucket{token="db-hta-s3-dummy",le="0.0064"} 0
+metricq_db_checkpoint_seconds_bucket{token="db-hta-s3-dummy",le="0.0256"} 0
+metricq_db_checkpoint_seconds_bucket{token="db-hta-s3-dummy",le="0.1024"} 0
+metricq_db_checkpoint_seconds_bucket{token="db-hta-s3-dummy",le="0.4096"} 10262
+metricq_db_checkpoint_seconds_bucket{token="db-hta-s3-dummy",le="1.6384"} 10816
+metricq_db_checkpoint_seconds_bucket{token="db-hta-s3-dummy",le="6.5536"} 11124
+metricq_db_checkpoint_seconds_bucket{token="db-hta-s3-dummy",le="26.2144"} 11125
+metricq_db_checkpoint_seconds_bucket{token="db-hta-s3-dummy",le="+Inf"} 11125
+metricq_db_checkpoint_seconds_sum{token="db-hta-s3-dummy"} 3998.8539280789873
+metricq_db_checkpoint_seconds_count{token="db-hta-s3-dummy"} 11125
+# HELP metricq_db_checkpoint_starts_total Checkpoints by trigger: wal, object_target, hold_age, hold_budget or explicit.
+# TYPE metricq_db_checkpoint_starts_total counter
+metricq_db_checkpoint_starts_total{reason="hold_age",token="db-hta-s3-dummy"} 472
+metricq_db_checkpoint_starts_total{reason="object_target",token="db-hta-s3-dummy"} 10653
+# HELP metricq_db_checkpoint_unsaved_bytes Estimated bytes of records only in the WAL (neither in blocks nor in held deltas).
+# TYPE metricq_db_checkpoint_unsaved_bytes gauge
+metricq_db_checkpoint_unsaved_bytes{token="db-hta-s3-dummy"} 767808
+# HELP metricq_db_checkpoint_wal_sequence Last durable object-store sequence.
+# TYPE metricq_db_checkpoint_wal_sequence gauge
+metricq_db_checkpoint_wal_sequence{token="db-hta-s3-dummy"} 2.901888902e+09
+# HELP metricq_db_compaction_active One while a background compaction job runs.
+# TYPE metricq_db_compaction_active gauge
+metricq_db_compaction_active{token="db-hta-s3-dummy"} 0
+# HELP metricq_db_compaction_candidate_objects Tracked candidate objects, including cooldown and single tails.
+# TYPE metricq_db_compaction_candidate_objects gauge
+metricq_db_compaction_candidate_objects{token="db-hta-s3-dummy"} 2002
+# HELP metricq_db_compaction_conflicts_total Metadata proposals rebuilt after concurrent publication.
+# TYPE metricq_db_compaction_conflicts_total counter
+metricq_db_compaction_conflicts_total{token="db-hta-s3-dummy"} 0
+# HELP metricq_db_compaction_deferred_merges_total Large tail merge candidates deferred until sufficient growth or age.
+# TYPE metricq_db_compaction_deferred_merges_total counter
+metricq_db_compaction_deferred_merges_total{token="db-hta-s3-dummy"} 1.593538e+06
+# HELP metricq_db_compaction_idle_candidate_skips_total Candidate visits skipped without a catalog read: the candidate and its streams are unchanged since a scan found no work.
+# TYPE metricq_db_compaction_idle_candidate_skips_total counter
+metricq_db_compaction_idle_candidate_skips_total{token="db-hta-s3-dummy"} 4.4983525e+07
+# HELP metricq_db_compaction_idle_candidates Candidates remembered as having no work, mostly objects holding only open stream tails.
+# TYPE metricq_db_compaction_idle_candidates gauge
+metricq_db_compaction_idle_candidates{token="db-hta-s3-dummy"} 1955
+# HELP metricq_db_compaction_input_blocks_total Source blocks in successfully published jobs.
+# TYPE metricq_db_compaction_input_blocks_total counter
+metricq_db_compaction_input_blocks_total{token="db-hta-s3-dummy"} 7.7117e+06
+# HELP metricq_db_compaction_input_bytes_total Bytes of source blocks moved by published compaction jobs, by job kind (merge, rechunk, repack).
+# TYPE metricq_db_compaction_input_bytes_total counter
+metricq_db_compaction_input_bytes_total{kind="merge",token="db-hta-s3-dummy"} 2.357047491e+09
+metricq_db_compaction_input_bytes_total{kind="rechunk",token="db-hta-s3-dummy"} 2.2005579e+07
+metricq_db_compaction_input_bytes_total{kind="repack",token="db-hta-s3-dummy"} 2.2217186844e+10
+# HELP metricq_db_compaction_io_read_bytes_total Compressed data/index bytes read by compaction.
+# TYPE metricq_db_compaction_io_read_bytes_total counter
+metricq_db_compaction_io_read_bytes_total{token="db-hta-s3-dummy"} 2.3148257181e+10
+# HELP metricq_db_compaction_io_write_bytes_total Data/index pack bytes uploaded by compaction.
+# TYPE metricq_db_compaction_io_write_bytes_total counter
+metricq_db_compaction_io_write_bytes_total{token="db-hta-s3-dummy"} 2.8762006709e+10
+# HELP metricq_db_compaction_job_budget_exceeded_total Compaction jobs aborted because publication exceeded the catalog budget.
+# TYPE metricq_db_compaction_job_budget_exceeded_total counter
+metricq_db_compaction_job_budget_exceeded_total{token="db-hta-s3-dummy"} 0
+# HELP metricq_db_compaction_job_errors_total Failed background compaction jobs.
+# TYPE metricq_db_compaction_job_errors_total counter
+metricq_db_compaction_job_errors_total{token="db-hta-s3-dummy"} 0
+# HELP metricq_db_compaction_job_last_success_timestamp_seconds Unix time of the last published compaction job.
+# TYPE metricq_db_compaction_job_last_success_timestamp_seconds gauge
+metricq_db_compaction_job_last_success_timestamp_seconds{token="db-hta-s3-dummy"} 1.79560859179661e+09
+# HELP metricq_db_compaction_job_object_limit Current maximum source objects per compaction job (adapts to the catalog budget).
+# TYPE metricq_db_compaction_job_object_limit gauge
+metricq_db_compaction_job_object_limit{token="db-hta-s3-dummy"} 256
+# HELP metricq_db_compaction_job_pending One while a reserved or aborted compaction job is recorded in the manifest.
+# TYPE metricq_db_compaction_job_pending gauge
+metricq_db_compaction_job_pending{token="db-hta-s3-dummy"} 0
+# HELP metricq_db_compaction_job_seconds Background compaction job duration.
+# TYPE metricq_db_compaction_job_seconds histogram
+metricq_db_compaction_job_seconds_bucket{token="db-hta-s3-dummy",le="0.0001"} 1
+metricq_db_compaction_job_seconds_bucket{token="db-hta-s3-dummy",le="0.0004"} 1
+metricq_db_compaction_job_seconds_bucket{token="db-hta-s3-dummy",le="0.0016"} 1
+metricq_db_compaction_job_seconds_bucket{token="db-hta-s3-dummy",le="0.0064"} 1
+metricq_db_compaction_job_seconds_bucket{token="db-hta-s3-dummy",le="0.0256"} 3977
+metricq_db_compaction_job_seconds_bucket{token="db-hta-s3-dummy",le="0.1024"} 24984
+metricq_db_compaction_job_seconds_bucket{token="db-hta-s3-dummy",le="0.4096"} 36759
+metricq_db_compaction_job_seconds_bucket{token="db-hta-s3-dummy",le="1.6384"} 39451
+metricq_db_compaction_job_seconds_bucket{token="db-hta-s3-dummy",le="6.5536"} 41287
+metricq_db_compaction_job_seconds_bucket{token="db-hta-s3-dummy",le="26.2144"} 41624
+metricq_db_compaction_job_seconds_bucket{token="db-hta-s3-dummy",le="+Inf"} 41624
+metricq_db_compaction_job_seconds_sum{token="db-hta-s3-dummy"} 14726.401795121003
+metricq_db_compaction_job_seconds_count{token="db-hta-s3-dummy"} 41624
+# HELP metricq_db_compaction_jobs_total Successfully published background compactions.
+# TYPE metricq_db_compaction_jobs_total counter
+metricq_db_compaction_jobs_total{token="db-hta-s3-dummy"} 5894
+# HELP metricq_db_compaction_noop_total Candidate scans with no actionable job.
+# TYPE metricq_db_compaction_noop_total counter
+metricq_db_compaction_noop_total{token="db-hta-s3-dummy"} 35729
+# HELP metricq_db_compaction_output_blocks_total Copied, merged or repacked source replacements in successfully published jobs.
+# TYPE metricq_db_compaction_output_blocks_total counter
+metricq_db_compaction_output_blocks_total{token="db-hta-s3-dummy"} 7.37114e+06
+# HELP metricq_db_compaction_phase_seconds Compaction phase durations; nested phases overlap. Selection includes no-op attempts.
+# TYPE metricq_db_compaction_phase_seconds histogram
+metricq_db_compaction_phase_seconds_bucket{phase="catalog",token="db-hta-s3-dummy",le="0.0001"} 0
+metricq_db_compaction_phase_seconds_bucket{phase="catalog",token="db-hta-s3-dummy",le="0.0004"} 0
+metricq_db_compaction_phase_seconds_bucket{phase="catalog",token="db-hta-s3-dummy",le="0.0016"} 0
+metricq_db_compaction_phase_seconds_bucket{phase="catalog",token="db-hta-s3-dummy",le="0.0064"} 0
+metricq_db_compaction_phase_seconds_bucket{phase="catalog",token="db-hta-s3-dummy",le="0.0256"} 92
+metricq_db_compaction_phase_seconds_bucket{phase="catalog",token="db-hta-s3-dummy",le="0.1024"} 4012
+metricq_db_compaction_phase_seconds_bucket{phase="catalog",token="db-hta-s3-dummy",le="0.4096"} 5894
+metricq_db_compaction_phase_seconds_bucket{phase="catalog",token="db-hta-s3-dummy",le="1.6384"} 5894
+metricq_db_compaction_phase_seconds_bucket{phase="catalog",token="db-hta-s3-dummy",le="6.5536"} 5894
+metricq_db_compaction_phase_seconds_bucket{phase="catalog",token="db-hta-s3-dummy",le="26.2144"} 5894
+metricq_db_compaction_phase_seconds_bucket{phase="catalog",token="db-hta-s3-dummy",le="104.8576"} 5894
+metricq_db_compaction_phase_seconds_bucket{phase="catalog",token="db-hta-s3-dummy",le="+Inf"} 5894
+metricq_db_compaction_phase_seconds_sum{phase="catalog",token="db-hta-s3-dummy"} 582.527214571001
+metricq_db_compaction_phase_seconds_count{phase="catalog",token="db-hta-s3-dummy"} 5894
+metricq_db_compaction_phase_seconds_bucket{phase="copy_merge",token="db-hta-s3-dummy",le="0.0001"} 45
+metricq_db_compaction_phase_seconds_bucket{phase="copy_merge",token="db-hta-s3-dummy",le="0.0004"} 135
+metricq_db_compaction_phase_seconds_bucket{phase="copy_merge",token="db-hta-s3-dummy",le="0.0016"} 166
+metricq_db_compaction_phase_seconds_bucket{phase="copy_merge",token="db-hta-s3-dummy",le="0.0064"} 170
+metricq_db_compaction_phase_seconds_bucket{phase="copy_merge",token="db-hta-s3-dummy",le="0.0256"} 1802
+metricq_db_compaction_phase_seconds_bucket{phase="copy_merge",token="db-hta-s3-dummy",le="0.1024"} 2466
+metricq_db_compaction_phase_seconds_bucket{phase="copy_merge",token="db-hta-s3-dummy",le="0.4096"} 3333
+metricq_db_compaction_phase_seconds_bucket{phase="copy_merge",token="db-hta-s3-dummy",le="1.6384"} 4694
+metricq_db_compaction_phase_seconds_bucket{phase="copy_merge",token="db-hta-s3-dummy",le="6.5536"} 5886
+metricq_db_compaction_phase_seconds_bucket{phase="copy_merge",token="db-hta-s3-dummy",le="26.2144"} 5894
+metricq_db_compaction_phase_seconds_bucket{phase="copy_merge",token="db-hta-s3-dummy",le="104.8576"} 5894
+metricq_db_compaction_phase_seconds_bucket{phase="copy_merge",token="db-hta-s3-dummy",le="+Inf"} 5894
+metricq_db_compaction_phase_seconds_sum{phase="copy_merge",token="db-hta-s3-dummy"} 4358.385590374001
+metricq_db_compaction_phase_seconds_count{phase="copy_merge",token="db-hta-s3-dummy"} 5894
+metricq_db_compaction_phase_seconds_bucket{phase="index",token="db-hta-s3-dummy",le="0.0001"} 0
+metricq_db_compaction_phase_seconds_bucket{phase="index",token="db-hta-s3-dummy",le="0.0004"} 0
+metricq_db_compaction_phase_seconds_bucket{phase="index",token="db-hta-s3-dummy",le="0.0016"} 0
+metricq_db_compaction_phase_seconds_bucket{phase="index",token="db-hta-s3-dummy",le="0.0064"} 716
+metricq_db_compaction_phase_seconds_bucket{phase="index",token="db-hta-s3-dummy",le="0.0256"} 2062
+metricq_db_compaction_phase_seconds_bucket{phase="index",token="db-hta-s3-dummy",le="0.1024"} 3051
+metricq_db_compaction_phase_seconds_bucket{phase="index",token="db-hta-s3-dummy",le="0.4096"} 4006
+metricq_db_compaction_phase_seconds_bucket{phase="index",token="db-hta-s3-dummy",le="1.6384"} 5324
+metricq_db_compaction_phase_seconds_bucket{phase="index",token="db-hta-s3-dummy",le="6.5536"} 5890
+metricq_db_compaction_phase_seconds_bucket{phase="index",token="db-hta-s3-dummy",le="26.2144"} 5894
+metricq_db_compaction_phase_seconds_bucket{phase="index",token="db-hta-s3-dummy",le="104.8576"} 5894
+metricq_db_compaction_phase_seconds_bucket{phase="index",token="db-hta-s3-dummy",le="+Inf"} 5894
+metricq_db_compaction_phase_seconds_sum{phase="index",token="db-hta-s3-dummy"} 3468.189325039994
+metricq_db_compaction_phase_seconds_count{phase="index",token="db-hta-s3-dummy"} 5894
+metricq_db_compaction_phase_seconds_bucket{phase="pace",token="db-hta-s3-dummy",le="0.0001"} 5764
+metricq_db_compaction_phase_seconds_bucket{phase="pace",token="db-hta-s3-dummy",le="0.0004"} 5764
+metricq_db_compaction_phase_seconds_bucket{phase="pace",token="db-hta-s3-dummy",le="0.0016"} 5766
+metricq_db_compaction_phase_seconds_bucket{phase="pace",token="db-hta-s3-dummy",le="0.0064"} 5772
+metricq_db_compaction_phase_seconds_bucket{phase="pace",token="db-hta-s3-dummy",le="0.0256"} 5797
+metricq_db_compaction_phase_seconds_bucket{phase="pace",token="db-hta-s3-dummy",le="0.1024"} 5831
+metricq_db_compaction_phase_seconds_bucket{phase="pace",token="db-hta-s3-dummy",le="0.4096"} 5879
+metricq_db_compaction_phase_seconds_bucket{phase="pace",token="db-hta-s3-dummy",le="1.6384"} 5894
+metricq_db_compaction_phase_seconds_bucket{phase="pace",token="db-hta-s3-dummy",le="6.5536"} 5894
+metricq_db_compaction_phase_seconds_bucket{phase="pace",token="db-hta-s3-dummy",le="26.2144"} 5894
+metricq_db_compaction_phase_seconds_bucket{phase="pace",token="db-hta-s3-dummy",le="104.8576"} 5894
+metricq_db_compaction_phase_seconds_bucket{phase="pace",token="db-hta-s3-dummy",le="+Inf"} 5894
+metricq_db_compaction_phase_seconds_sum{phase="pace",token="db-hta-s3-dummy"} 25.25176472500003
+metricq_db_compaction_phase_seconds_count{phase="pace",token="db-hta-s3-dummy"} 5894
+metricq_db_compaction_phase_seconds_bucket{phase="prepare",token="db-hta-s3-dummy",le="0.0001"} 0
+metricq_db_compaction_phase_seconds_bucket{phase="prepare",token="db-hta-s3-dummy",le="0.0004"} 0
+metricq_db_compaction_phase_seconds_bucket{phase="prepare",token="db-hta-s3-dummy",le="0.0016"} 0
+metricq_db_compaction_phase_seconds_bucket{phase="prepare",token="db-hta-s3-dummy",le="0.0064"} 0
+metricq_db_compaction_phase_seconds_bucket{phase="prepare",token="db-hta-s3-dummy",le="0.0256"} 8
+metricq_db_compaction_phase_seconds_bucket{phase="prepare",token="db-hta-s3-dummy",le="0.1024"} 1919
+metricq_db_compaction_phase_seconds_bucket{phase="prepare",token="db-hta-s3-dummy",le="0.4096"} 3632
+metricq_db_compaction_phase_seconds_bucket{phase="prepare",token="db-hta-s3-dummy",le="1.6384"} 5178
+metricq_db_compaction_phase_seconds_bucket{phase="prepare",token="db-hta-s3-dummy",le="6.5536"} 5889
+metricq_db_compaction_phase_seconds_bucket{phase="prepare",token="db-hta-s3-dummy",le="26.2144"} 5894
+metricq_db_compaction_phase_seconds_bucket{phase="prepare",token="db-hta-s3-dummy",le="104.8576"} 5894
+metricq_db_compaction_phase_seconds_bucket{phase="prepare",token="db-hta-s3-dummy",le="+Inf"} 5894
+metricq_db_compaction_phase_seconds_sum{phase="prepare",token="db-hta-s3-dummy"} 4314.531027222997
+metricq_db_compaction_phase_seconds_count{phase="prepare",token="db-hta-s3-dummy"} 5894
+metricq_db_compaction_phase_seconds_bucket{phase="publish_locked",token="db-hta-s3-dummy",le="0.0001"} 0
+metricq_db_compaction_phase_seconds_bucket{phase="publish_locked",token="db-hta-s3-dummy",le="0.0004"} 0
+metricq_db_compaction_phase_seconds_bucket{phase="publish_locked",token="db-hta-s3-dummy",le="0.0016"} 0
+metricq_db_compaction_phase_seconds_bucket{phase="publish_locked",token="db-hta-s3-dummy",le="0.0064"} 0
+metricq_db_compaction_phase_seconds_bucket{phase="publish_locked",token="db-hta-s3-dummy",le="0.0256"} 0
+metricq_db_compaction_phase_seconds_bucket{phase="publish_locked",token="db-hta-s3-dummy",le="0.1024"} 1269
+metricq_db_compaction_phase_seconds_bucket{phase="publish_locked",token="db-hta-s3-dummy",le="0.4096"} 3528
+metricq_db_compaction_phase_seconds_bucket{phase="publish_locked",token="db-hta-s3-dummy",le="1.6384"} 5127
+metricq_db_compaction_phase_seconds_bucket{phase="publish_locked",token="db-hta-s3-dummy",le="6.5536"} 5889
+metricq_db_compaction_phase_seconds_bucket{phase="publish_locked",token="db-hta-s3-dummy",le="26.2144"} 5894
+metricq_db_compaction_phase_seconds_bucket{phase="publish_locked",token="db-hta-s3-dummy",le="104.8576"} 5894
+metricq_db_compaction_phase_seconds_bucket{phase="publish_locked",token="db-hta-s3-dummy",le="+Inf"} 5894
+metricq_db_compaction_phase_seconds_sum{phase="publish_locked",token="db-hta-s3-dummy"} 4623.922880561004
+metricq_db_compaction_phase_seconds_count{phase="publish_locked",token="db-hta-s3-dummy"} 5894
+metricq_db_compaction_phase_seconds_bucket{phase="publish_wait",token="db-hta-s3-dummy",le="0.0001"} 5870
+metricq_db_compaction_phase_seconds_bucket{phase="publish_wait",token="db-hta-s3-dummy",le="0.0004"} 5870
+metricq_db_compaction_phase_seconds_bucket{phase="publish_wait",token="db-hta-s3-dummy",le="0.0016"} 5870
+metricq_db_compaction_phase_seconds_bucket{phase="publish_wait",token="db-hta-s3-dummy",le="0.0064"} 5871
+metricq_db_compaction_phase_seconds_bucket{phase="publish_wait",token="db-hta-s3-dummy",le="0.0256"} 5872
+metricq_db_compaction_phase_seconds_bucket{phase="publish_wait",token="db-hta-s3-dummy",le="0.1024"} 5877
+metricq_db_compaction_phase_seconds_bucket{phase="publish_wait",token="db-hta-s3-dummy",le="0.4096"} 5892
+metricq_db_compaction_phase_seconds_bucket{phase="publish_wait",token="db-hta-s3-dummy",le="1.6384"} 5894
+metricq_db_compaction_phase_seconds_bucket{phase="publish_wait",token="db-hta-s3-dummy",le="6.5536"} 5894
+metricq_db_compaction_phase_seconds_bucket{phase="publish_wait",token="db-hta-s3-dummy",le="26.2144"} 5894
+metricq_db_compaction_phase_seconds_bucket{phase="publish_wait",token="db-hta-s3-dummy",le="104.8576"} 5894
+metricq_db_compaction_phase_seconds_bucket{phase="publish_wait",token="db-hta-s3-dummy",le="+Inf"} 5894
+metricq_db_compaction_phase_seconds_sum{phase="publish_wait",token="db-hta-s3-dummy"} 4.072636027999998
+metricq_db_compaction_phase_seconds_count{phase="publish_wait",token="db-hta-s3-dummy"} 5894
+metricq_db_compaction_phase_seconds_bucket{phase="select",token="db-hta-s3-dummy",le="0.0001"} 1
+metricq_db_compaction_phase_seconds_bucket{phase="select",token="db-hta-s3-dummy",le="0.0004"} 1
+metricq_db_compaction_phase_seconds_bucket{phase="select",token="db-hta-s3-dummy",le="0.0016"} 1
+metricq_db_compaction_phase_seconds_bucket{phase="select",token="db-hta-s3-dummy",le="0.0064"} 1
+metricq_db_compaction_phase_seconds_bucket{phase="select",token="db-hta-s3-dummy",le="0.0256"} 4046
+metricq_db_compaction_phase_seconds_bucket{phase="select",token="db-hta-s3-dummy",le="0.1024"} 28181
+metricq_db_compaction_phase_seconds_bucket{phase="select",token="db-hta-s3-dummy",le="0.4096"} 39315
+metricq_db_compaction_phase_seconds_bucket{phase="select",token="db-hta-s3-dummy",le="1.6384"} 41392
+metricq_db_compaction_phase_seconds_bucket{phase="select",token="db-hta-s3-dummy",le="6.5536"} 41618
+metricq_db_compaction_phase_seconds_bucket{phase="select",token="db-hta-s3-dummy",le="26.2144"} 41624
+metricq_db_compaction_phase_seconds_bucket{phase="select",token="db-hta-s3-dummy",le="104.8576"} 41624
+metricq_db_compaction_phase_seconds_bucket{phase="select",token="db-hta-s3-dummy",le="+Inf"} 41624
+metricq_db_compaction_phase_seconds_sum{phase="select",token="db-hta-s3-dummy"} 5677.982004201038
+metricq_db_compaction_phase_seconds_count{phase="select",token="db-hta-s3-dummy"} 41624
+# HELP metricq_db_compaction_rechunked_blocks_total Source blocks rewritten to move a fragment towards the end of its stream.
+# TYPE metricq_db_compaction_rechunked_blocks_total counter
+metricq_db_compaction_rechunked_blocks_total{token="db-hta-s3-dummy"} 2240
+# HELP metricq_db_compaction_repack_jobs_total Published jobs moving small or partly dead objects together with the due merges of their streams' sections into a nearly full object.
+# TYPE metricq_db_compaction_repack_jobs_total counter
+metricq_db_compaction_repack_jobs_total{token="db-hta-s3-dummy"} 3201
+# HELP metricq_db_compaction_repack_layout_drops_total Stream layouts of repack planning dropped, by reason: checkpoint_root (a checkpoint found another root), tail_replaced, prefix_moved, unknown_block, partial_section (a job moved blocks the layout cannot follow), overlap (an update left overlapping sections), run_mismatch (a run read differed), job_failed (a job taking blocks of the stream failed); snapshot_root counts plans whose snapshot root differed from the layout (not dropped).
+# TYPE metricq_db_compaction_repack_layout_drops_total counter
+metricq_db_compaction_repack_layout_drops_total{reason="partial_section",token="db-hta-s3-dummy"} 368
+metricq_db_compaction_repack_layout_drops_total{reason="snapshot_root",token="db-hta-s3-dummy"} 662
+# HELP metricq_db_compaction_repack_plans_total Stream plans of repack selection: cached (stream unchanged since its last plan), layout (from the stream layout kept by checkpoints and jobs; reads only due runs) or read (the stream read from the index behind its full prefix).
+# TYPE metricq_db_compaction_repack_plans_total counter
+metricq_db_compaction_repack_plans_total{result="cached",token="db-hta-s3-dummy"} 6.029353e+06
+metricq_db_compaction_repack_plans_total{result="layout",token="db-hta-s3-dummy"} 2.146968e+06
+metricq_db_compaction_repack_plans_total{result="read",token="db-hta-s3-dummy"} 8411
+# HELP metricq_db_config Configured engine option values; the parameter label names the option.
+# TYPE metricq_db_config gauge
+metricq_db_config{parameter="checkpoint_unsaved_bytes",token="db-hta-s3-dummy"} 4.194304e+06
+metricq_db_config{parameter="compaction_continuous",token="db-hta-s3-dummy"} 0
+metricq_db_config{parameter="compaction_cycle_interval_seconds",token="db-hta-s3-dummy"} 60
+metricq_db_config{parameter="compaction_cycle_max_seconds",token="db-hta-s3-dummy"} 30
+metricq_db_config{parameter="compaction_io_bytes_per_second",token="db-hta-s3-dummy"} 8.388608e+06
+metricq_db_config{parameter="compaction_job_max_blocks",token="db-hta-s3-dummy"} 4096
+metricq_db_config{parameter="compaction_job_max_bytes",token="db-hta-s3-dummy"} 3.3554432e+07
+metricq_db_config{parameter="compaction_job_timeout_seconds",token="db-hta-s3-dummy"} 60
+metricq_db_config{parameter="compaction_locality_fan_in",token="db-hta-s3-dummy"} 4
+metricq_db_config{parameter="compaction_merge_cooldown_seconds",token="db-hta-s3-dummy"} 60
+metricq_db_config{parameter="compaction_output_object_bytes",token="db-hta-s3-dummy"} 4.194304e+06
+metricq_db_config{parameter="compaction_reclaim_dead_fraction",token="db-hta-s3-dummy"} 0.4
+metricq_db_config{parameter="hold_expiry_interval_seconds",token="db-hta-s3-dummy"} 30
+metricq_db_config{parameter="hold_max_age_seconds",token="db-hta-s3-dummy"} 3600
+metricq_db_config{parameter="hold_memory_bytes",token="db-hta-s3-dummy"} 1.34217728e+08
+metricq_db_config{parameter="ingest_memory_limit_bytes",token="db-hta-s3-dummy"} 2.68435456e+08
+metricq_db_config{parameter="ingest_prefetch",token="db-hta-s3-dummy"} 400
+metricq_db_config{parameter="query_max_response_bytes",token="db-hta-s3-dummy"} 1.572864e+07
+metricq_db_config{parameter="query_memory_bytes",token="db-hta-s3-dummy"} 5.36870912e+08
+metricq_db_config{parameter="wal_hard_bytes",token="db-hta-s3-dummy"} 8.388608e+07
+metricq_db_config{parameter="wal_high_bytes",token="db-hta-s3-dummy"} 6.7108864e+07
+metricq_db_config{parameter="wal_target_bytes",token="db-hta-s3-dummy"} 3.3554432e+07
+# HELP metricq_db_hold_delta_bytes_total Bytes of held/ delta objects written by checkpoints.
+# TYPE metricq_db_hold_delta_bytes_total counter
+metricq_db_hold_delta_bytes_total{token="db-hta-s3-dummy"} 2.111733957e+09
+# HELP metricq_db_hold_delta_records Held records persisted in held/ deltas.
+# TYPE metricq_db_hold_delta_records gauge
+metricq_db_hold_delta_records{token="db-hta-s3-dummy"} 823898
+# HELP metricq_db_hold_deltas held/ delta objects referenced by the manifest.
+# TYPE metricq_db_hold_deltas gauge
+metricq_db_hold_deltas{token="db-hta-s3-dummy"} 95
+# HELP metricq_db_hold_oldest_age_seconds Age of the oldest held stream; streams are written at hold_max_age_seconds.
+# TYPE metricq_db_hold_oldest_age_seconds gauge
+metricq_db_hold_oldest_age_seconds{token="db-hta-s3-dummy"} 3579.553009277
+# HELP metricq_db_hold_streams Streams (metric and HTA level) with records held in memory.
+# TYPE metricq_db_hold_streams gauge
+metricq_db_hold_streams{token="db-hta-s3-dummy"} 4012
+# HELP metricq_db_index_page_reads_total Index page reads by purpose (query, tails, merge_select, fragment_select, repack_start, repack_walk, copy, publish, maintenance_edit, other: checkpoints and the rest) and where the page came from: local (the operation's own pages), cache (shared page cache) or store (a range GET).
+# TYPE metricq_db_index_page_reads_total counter
+metricq_db_index_page_reads_total{reader="copy",source="cache",token="db-hta-s3-dummy"} 23455
+metricq_db_index_page_reads_total{reader="copy",source="local",token="db-hta-s3-dummy"} 2276
+metricq_db_index_page_reads_total{reader="copy",source="store",token="db-hta-s3-dummy"} 2681
+metricq_db_index_page_reads_total{reader="fragment_select",source="cache",token="db-hta-s3-dummy"} 1.900491e+06
+metricq_db_index_page_reads_total{reader="fragment_select",source="store",token="db-hta-s3-dummy"} 590613
+metricq_db_index_page_reads_total{reader="merge_select",source="cache",token="db-hta-s3-dummy"} 1.3401926e+07
+metricq_db_index_page_reads_total{reader="merge_select",source="local",token="db-hta-s3-dummy"} 1.3326446e+07
+metricq_db_index_page_reads_total{reader="merge_select",source="store",token="db-hta-s3-dummy"} 337672
+metricq_db_index_page_reads_total{reader="other",source="cache",token="db-hta-s3-dummy"} 1.270594e+06
+metricq_db_index_page_reads_total{reader="other",source="local",token="db-hta-s3-dummy"} 468917
+metricq_db_index_page_reads_total{reader="other",source="store",token="db-hta-s3-dummy"} 401859
+metricq_db_index_page_reads_total{reader="publish",source="cache",token="db-hta-s3-dummy"} 2.010232e+06
+metricq_db_index_page_reads_total{reader="publish",source="local",token="db-hta-s3-dummy"} 756166
+metricq_db_index_page_reads_total{reader="publish",source="store",token="db-hta-s3-dummy"} 752208
+metricq_db_index_page_reads_total{reader="query",source="cache",token="db-hta-s3-dummy"} 7317
+metricq_db_index_page_reads_total{reader="query",source="local",token="db-hta-s3-dummy"} 12306
+metricq_db_index_page_reads_total{reader="query",source="store",token="db-hta-s3-dummy"} 1889
+metricq_db_index_page_reads_total{reader="repack_start",source="cache",token="db-hta-s3-dummy"} 18516
+metricq_db_index_page_reads_total{reader="repack_start",source="store",token="db-hta-s3-dummy"} 78524
+metricq_db_index_page_reads_total{reader="repack_walk",source="cache",token="db-hta-s3-dummy"} 18347
+metricq_db_index_page_reads_total{reader="repack_walk",source="store",token="db-hta-s3-dummy"} 247370
+metricq_db_index_page_reads_total{reader="tails",source="cache",token="db-hta-s3-dummy"} 2.125118e+06
+metricq_db_index_page_reads_total{reader="tails",source="store",token="db-hta-s3-dummy"} 27569
+# HELP metricq_db_index_written_bytes_total Encoded bytes of index pages written, by cause (checkpoint; compaction_data, a stream whose data blocks a job moved; compaction_relocation, a stream whose index pages a job only relocated) and page kind (leaf, inner).
+# TYPE metricq_db_index_written_bytes_total counter
+metricq_db_index_written_bytes_total{cause="checkpoint",page="inner",token="db-hta-s3-dummy"} 1.782251396e+09
+metricq_db_index_written_bytes_total{cause="checkpoint",page="leaf",token="db-hta-s3-dummy"} 1.768277637e+09
+metricq_db_index_written_bytes_total{cause="compaction_data",page="inner",token="db-hta-s3-dummy"} 1.633135465e+09
+metricq_db_index_written_bytes_total{cause="compaction_data",page="leaf",token="db-hta-s3-dummy"} 3.00102172e+09
+metricq_db_index_written_bytes_total{cause="compaction_relocation",page="inner",token="db-hta-s3-dummy"} 2.28592187e+08
+metricq_db_index_written_bytes_total{cause="compaction_relocation",page="leaf",token="db-hta-s3-dummy"} 1.337570202e+09
+# HELP metricq_db_index_written_entries_total Entries of the index pages written, by cause and page kind (see index_written_bytes_total).
+# TYPE metricq_db_index_written_entries_total counter
+metricq_db_index_written_entries_total{cause="checkpoint",page="inner",token="db-hta-s3-dummy"} 1.7658759e+07
+metricq_db_index_written_entries_total{cause="checkpoint",page="leaf",token="db-hta-s3-dummy"} 1.7932727e+07
+metricq_db_index_written_entries_total{cause="compaction_data",page="inner",token="db-hta-s3-dummy"} 1.5797892e+07
+metricq_db_index_written_entries_total{cause="compaction_data",page="leaf",token="db-hta-s3-dummy"} 3.024931e+07
+metricq_db_index_written_entries_total{cause="compaction_relocation",page="inner",token="db-hta-s3-dummy"} 2.258215e+06
+metricq_db_index_written_entries_total{cause="compaction_relocation",page="leaf",token="db-hta-s3-dummy"} 1.5383919e+07
+# HELP metricq_db_index_written_pages_total Index pages written, by cause and page kind (see index_written_bytes_total).
+# TYPE metricq_db_index_written_pages_total counter
+metricq_db_index_written_pages_total{cause="checkpoint",page="inner",token="db-hta-s3-dummy"} 518967
+metricq_db_index_written_pages_total{cause="checkpoint",page="leaf",token="db-hta-s3-dummy"} 778873
+metricq_db_index_written_pages_total{cause="compaction_data",page="inner",token="db-hta-s3-dummy"} 580377
+metricq_db_index_written_pages_total{cause="compaction_data",page="leaf",token="db-hta-s3-dummy"} 1.509386e+06
+metricq_db_index_written_pages_total{cause="compaction_relocation",page="inner",token="db-hta-s3-dummy"} 62857
+metricq_db_index_written_pages_total{cause="compaction_relocation",page="leaf",token="db-hta-s3-dummy"} 285463
+# HELP metricq_db_ingest_backpressure One while WAL high watermark blocks ingestion.
+# TYPE metricq_db_ingest_backpressure gauge
+metricq_db_ingest_backpressure{token="db-hta-s3-dummy"} 0
+# HELP metricq_db_ingest_backpressure_events_total Ingest attempts refused because the WAL high watermark or ingest memory limit was reached.
+# TYPE metricq_db_ingest_backpressure_events_total counter
+metricq_db_ingest_backpressure_events_total{token="db-hta-s3-dummy"} 0
+# HELP metricq_db_ingest_batch_deliveries AMQP deliveries made durable by one WAL fsync.
+# TYPE metricq_db_ingest_batch_deliveries histogram
+metricq_db_ingest_batch_deliveries_bucket{token="db-hta-s3-dummy",le="1"} 4.143331e+06
+metricq_db_ingest_batch_deliveries_bucket{token="db-hta-s3-dummy",le="2"} 4.201647e+06
+metricq_db_ingest_batch_deliveries_bucket{token="db-hta-s3-dummy",le="4"} 4.307408e+06
+metricq_db_ingest_batch_deliveries_bucket{token="db-hta-s3-dummy",le="8"} 4.561051e+06
+metricq_db_ingest_batch_deliveries_bucket{token="db-hta-s3-dummy",le="16"} 4.636151e+06
+metricq_db_ingest_batch_deliveries_bucket{token="db-hta-s3-dummy",le="32"} 4.692295e+06
+metricq_db_ingest_batch_deliveries_bucket{token="db-hta-s3-dummy",le="64"} 4.986927e+06
+metricq_db_ingest_batch_deliveries_bucket{token="db-hta-s3-dummy",le="128"} 7.726981e+06
+metricq_db_ingest_batch_deliveries_bucket{token="db-hta-s3-dummy",le="256"} 8.617638e+06
+metricq_db_ingest_batch_deliveries_bucket{token="db-hta-s3-dummy",le="512"} 8.633353e+06
+metricq_db_ingest_batch_deliveries_bucket{token="db-hta-s3-dummy",le="1024"} 8.633353e+06
+metricq_db_ingest_batch_deliveries_bucket{token="db-hta-s3-dummy",le="2048"} 8.633353e+06
+metricq_db_ingest_batch_deliveries_bucket{token="db-hta-s3-dummy",le="4096"} 8.633353e+06
+metricq_db_ingest_batch_deliveries_bucket{token="db-hta-s3-dummy",le="+Inf"} 8.633353e+06
+metricq_db_ingest_batch_deliveries_sum{token="db-hta-s3-dummy"} 4.28326772e+08
+metricq_db_ingest_batch_deliveries_count{token="db-hta-s3-dummy"} 8.633353e+06
+# HELP metricq_db_ingest_batches_total Group-committed delivery batches (one WAL fsync each).
+# TYPE metricq_db_ingest_batches_total counter
+metricq_db_ingest_batches_total{token="db-hta-s3-dummy"} 8.633353e+06
+# HELP metricq_db_ingest_memory_bytes Estimated memory of records not yet in blocks (pending, held, uploading); limited by ingest_memory_limit_bytes.
+# TYPE metricq_db_ingest_memory_bytes gauge
+metricq_db_ingest_memory_bytes{token="db-hta-s3-dummy"} 7.9862016e+07
+# HELP metricq_db_ingest_metrics Configured metric count.
+# TYPE metricq_db_ingest_metrics gauge
+metricq_db_ingest_metrics{token="db-hta-s3-dummy"} 1009
+# HELP metricq_db_ingest_pending_records Aggregated records not yet in data blocks, including held and uploading records.
+# TYPE metricq_db_ingest_pending_records gauge
+metricq_db_ingest_pending_records{token="db-hta-s3-dummy"} 831896
+# HELP metricq_db_ingest_samples_dropped_total Duplicate, out-of-order, nonpositive timestamp or nonfinite samples.
+# TYPE metricq_db_ingest_samples_dropped_total counter
+metricq_db_ingest_samples_dropped_total{token="db-hta-s3-dummy"} 15
+# HELP metricq_db_ingest_samples_total Accepted samples.
+# TYPE metricq_db_ingest_samples_total counter
+metricq_db_ingest_samples_total{token="db-hta-s3-dummy"} 4.66502953e+08
+# HELP metricq_db_maintenance_delete_errors_total Failed retired-object deletion attempts.
+# TYPE metricq_db_maintenance_delete_errors_total counter
+metricq_db_maintenance_delete_errors_total{token="db-hta-s3-dummy"} 0
+# HELP metricq_db_maintenance_delete_pending_objects Fully retired objects awaiting deletion, including reader-pinned objects.
+# TYPE metricq_db_maintenance_delete_pending_objects gauge
+metricq_db_maintenance_delete_pending_objects{token="db-hta-s3-dummy"} 2
+# HELP metricq_db_maintenance_deleted_objects_total Successfully deleted retired objects.
+# TYPE metricq_db_maintenance_deleted_objects_total counter
+metricq_db_maintenance_deleted_objects_total{token="db-hta-s3-dummy"} 262249
+# HELP metricq_db_metadata_cache_requests_total Decoded metadata cache lookups.
+# TYPE metricq_db_metadata_cache_requests_total counter
+metricq_db_metadata_cache_requests_total{kind="catalog",result="hit",token="db-hta-s3-dummy"} 2.3766607e+07
+metricq_db_metadata_cache_requests_total{kind="catalog",result="miss",token="db-hta-s3-dummy"} 356
+metricq_db_metadata_cache_requests_total{kind="index",result="hit",token="db-hta-s3-dummy"} 2.0775996e+07
+metricq_db_metadata_cache_requests_total{kind="index",result="miss",token="db-hta-s3-dummy"} 2.440384e+06
+# HELP metricq_db_orphan_candidates Objects no manifest reached in the last orphan sweep; retired if the next sweep, an hour later, confirms them.
+# TYPE metricq_db_orphan_candidates gauge
+metricq_db_orphan_candidates{token="db-hta-s3-dummy"} 0
+# HELP metricq_db_orphans_retired_total Objects left by interrupted checkpoints or jobs and moved to the trash journal by the orphan sweep.
+# TYPE metricq_db_orphans_retired_total counter
+metricq_db_orphans_retired_total{token="db-hta-s3-dummy"} 7
+# HELP metricq_db_query_data_requests Object store range requests for data blocks per history request; cached blocks need none.
+# TYPE metricq_db_query_data_requests histogram
+metricq_db_query_data_requests_bucket{token="db-hta-s3-dummy",le="1"} 1240
+metricq_db_query_data_requests_bucket{token="db-hta-s3-dummy",le="2"} 2763
+metricq_db_query_data_requests_bucket{token="db-hta-s3-dummy",le="4"} 3103
+metricq_db_query_data_requests_bucket{token="db-hta-s3-dummy",le="8"} 3103
+metricq_db_query_data_requests_bucket{token="db-hta-s3-dummy",le="16"} 3103
+metricq_db_query_data_requests_bucket{token="db-hta-s3-dummy",le="32"} 3103
+metricq_db_query_data_requests_bucket{token="db-hta-s3-dummy",le="64"} 3103
+metricq_db_query_data_requests_bucket{token="db-hta-s3-dummy",le="128"} 3103
+metricq_db_query_data_requests_bucket{token="db-hta-s3-dummy",le="256"} 3103
+metricq_db_query_data_requests_bucket{token="db-hta-s3-dummy",le="512"} 3103
+metricq_db_query_data_requests_bucket{token="db-hta-s3-dummy",le="1024"} 3103
+metricq_db_query_data_requests_bucket{token="db-hta-s3-dummy",le="2048"} 3103
+metricq_db_query_data_requests_bucket{token="db-hta-s3-dummy",le="4096"} 3103
+metricq_db_query_data_requests_bucket{token="db-hta-s3-dummy",le="+Inf"} 3103
+metricq_db_query_data_requests_sum{token="db-hta-s3-dummy"} 5303
+metricq_db_query_data_requests_count{token="db-hta-s3-dummy"} 3103
+# HELP metricq_db_query_errors_total Failed history requests.
+# TYPE metricq_db_query_errors_total counter
+metricq_db_query_errors_total{token="db-hta-s3-dummy"} 0
+# HELP metricq_db_query_requests_total History requests.
+# TYPE metricq_db_query_requests_total counter
+metricq_db_query_requests_total{token="db-hta-s3-dummy"} 3104
+# HELP metricq_db_query_seconds History request latency.
+# TYPE metricq_db_query_seconds histogram
+metricq_db_query_seconds_bucket{token="db-hta-s3-dummy",le="0.0001"} 0
+metricq_db_query_seconds_bucket{token="db-hta-s3-dummy",le="0.0004"} 0
+metricq_db_query_seconds_bucket{token="db-hta-s3-dummy",le="0.0016"} 3
+metricq_db_query_seconds_bucket{token="db-hta-s3-dummy",le="0.0064"} 26
+metricq_db_query_seconds_bucket{token="db-hta-s3-dummy",le="0.0256"} 125
+metricq_db_query_seconds_bucket{token="db-hta-s3-dummy",le="0.1024"} 3034
+metricq_db_query_seconds_bucket{token="db-hta-s3-dummy",le="0.4096"} 3103
+metricq_db_query_seconds_bucket{token="db-hta-s3-dummy",le="1.6384"} 3103
+metricq_db_query_seconds_bucket{token="db-hta-s3-dummy",le="6.5536"} 3103
+metricq_db_query_seconds_bucket{token="db-hta-s3-dummy",le="26.2144"} 3103
+metricq_db_query_seconds_bucket{token="db-hta-s3-dummy",le="+Inf"} 3103
+metricq_db_query_seconds_sum{token="db-hta-s3-dummy"} 164.27637747800006
+metricq_db_query_seconds_count{token="db-hta-s3-dummy"} 3103
+# HELP metricq_db_storage_data_sections Contiguous runs of consecutive blocks of one stream within one object; range requests to read every stream in full.
+# TYPE metricq_db_storage_data_sections gauge
+metricq_db_storage_data_sections{token="db-hta-s3-dummy"} 21384
+# HELP metricq_db_storage_dead_bytes Unreferenced bytes inside partially live data/index objects.
+# TYPE metricq_db_storage_dead_bytes gauge
+metricq_db_storage_dead_bytes{token="db-hta-s3-dummy"} 1.466826638e+09
+# HELP metricq_db_storage_fragment_blocks Small data blocks followed by a newer block of their stream; compaction work.
+# TYPE metricq_db_storage_fragment_blocks gauge
+metricq_db_storage_fragment_blocks{token="db-hta-s3-dummy"} 0
+# HELP metricq_db_storage_fragmentation_ratio Data sections relative to one per stream plus one per compaction_output_object_bytes of data; about 1 is ideal, open tails add up to one per stream.
+# TYPE metricq_db_storage_fragmentation_ratio gauge
+metricq_db_storage_fragmentation_ratio{token="db-hta-s3-dummy"} 2.429424011962352
+# HELP metricq_db_storage_live_bytes Referenced compressed data/index bytes in the maintenance catalog.
+# TYPE metricq_db_storage_live_bytes gauge
+metricq_db_storage_live_bytes{token="db-hta-s3-dummy"} 1.1785826552e+10
+# HELP metricq_db_storage_object_fill Data, index and catalog objects by live bytes relative to compaction_output_object_bytes, in 10 % buckets from 0-10% to 90-100%; the last includes full objects, which a cut leaves a block short of the target, and objects above it. Catalog objects are counted hourly by the orphan sweep.
+# TYPE metricq_db_storage_object_fill gauge
+metricq_db_storage_object_fill{fill="0-10%",kind="catalog",token="db-hta-s3-dummy"} 6668
+metricq_db_storage_object_fill{fill="0-10%",kind="data",token="db-hta-s3-dummy"} 8
+metricq_db_storage_object_fill{fill="0-10%",kind="index",token="db-hta-s3-dummy"} 32
+metricq_db_storage_object_fill{fill="10-20%",kind="catalog",token="db-hta-s3-dummy"} 0
+metricq_db_storage_object_fill{fill="10-20%",kind="data",token="db-hta-s3-dummy"} 0
+metricq_db_storage_object_fill{fill="10-20%",kind="index",token="db-hta-s3-dummy"} 10
+metricq_db_storage_object_fill{fill="20-30%",kind="catalog",token="db-hta-s3-dummy"} 0
+metricq_db_storage_object_fill{fill="20-30%",kind="data",token="db-hta-s3-dummy"} 0
+metricq_db_storage_object_fill{fill="20-30%",kind="index",token="db-hta-s3-dummy"} 6
+metricq_db_storage_object_fill{fill="30-40%",kind="catalog",token="db-hta-s3-dummy"} 0
+metricq_db_storage_object_fill{fill="30-40%",kind="data",token="db-hta-s3-dummy"} 16
+metricq_db_storage_object_fill{fill="30-40%",kind="index",token="db-hta-s3-dummy"} 13
+metricq_db_storage_object_fill{fill="40-50%",kind="catalog",token="db-hta-s3-dummy"} 1
+metricq_db_storage_object_fill{fill="40-50%",kind="data",token="db-hta-s3-dummy"} 67
+metricq_db_storage_object_fill{fill="40-50%",kind="index",token="db-hta-s3-dummy"} 19
+metricq_db_storage_object_fill{fill="50-60%",kind="catalog",token="db-hta-s3-dummy"} 0
+metricq_db_storage_object_fill{fill="50-60%",kind="data",token="db-hta-s3-dummy"} 368
+metricq_db_storage_object_fill{fill="50-60%",kind="index",token="db-hta-s3-dummy"} 26
+metricq_db_storage_object_fill{fill="60-70%",kind="catalog",token="db-hta-s3-dummy"} 0
+metricq_db_storage_object_fill{fill="60-70%",kind="data",token="db-hta-s3-dummy"} 388
+metricq_db_storage_object_fill{fill="60-70%",kind="index",token="db-hta-s3-dummy"} 19
+metricq_db_storage_object_fill{fill="70-80%",kind="catalog",token="db-hta-s3-dummy"} 0
+metricq_db_storage_object_fill{fill="70-80%",kind="data",token="db-hta-s3-dummy"} 455
+metricq_db_storage_object_fill{fill="70-80%",kind="index",token="db-hta-s3-dummy"} 11
+metricq_db_storage_object_fill{fill="80-90%",kind="catalog",token="db-hta-s3-dummy"} 0
+metricq_db_storage_object_fill{fill="80-90%",kind="data",token="db-hta-s3-dummy"} 375
+metricq_db_storage_object_fill{fill="80-90%",kind="index",token="db-hta-s3-dummy"} 7
+metricq_db_storage_object_fill{fill="90-100%",kind="catalog",token="db-hta-s3-dummy"} 0
+metricq_db_storage_object_fill{fill="90-100%",kind="data",token="db-hta-s3-dummy"} 1617
+metricq_db_storage_object_fill{fill="90-100%",kind="index",token="db-hta-s3-dummy"} 9
+# HELP metricq_db_storage_objects Data and index objects tracked by the maintenance catalog.
+# TYPE metricq_db_storage_objects gauge
+metricq_db_storage_objects{token="db-hta-s3-dummy"} 3446
+# HELP metricq_db_storage_small_block_bytes Compressed bytes in live data blocks below 1024 records.
+# TYPE metricq_db_storage_small_block_bytes gauge
+metricq_db_storage_small_block_bytes{token="db-hta-s3-dummy"} 2.781812e+07
+# HELP metricq_db_storage_small_blocks Live data blocks below 1024 records, including single stream tails.
+# TYPE metricq_db_storage_small_blocks gauge
+metricq_db_storage_small_blocks{token="db-hta-s3-dummy"} 6051
+# HELP metricq_db_storage_streams Streams (metric and HTA level) with published data.
+# TYPE metricq_db_storage_streams gauge
+metricq_db_storage_streams{token="db-hta-s3-dummy"} 6060
+# HELP metricq_db_storage_tail_blocks Partial blocks at the end of streams that together fit into one block: open tails, filled by later records or a deferred merge, not compaction work.
+# TYPE metricq_db_storage_tail_blocks gauge
+metricq_db_storage_tail_blocks{token="db-hta-s3-dummy"} 6051
+# HELP metricq_db_store_bytes_total Object store payload bytes by operation and object kind.
+# TYPE metricq_db_store_bytes_total counter
+metricq_db_store_bytes_total{kind="candidates",op="delete",token="db-hta-s3-dummy"} 0
+metricq_db_store_bytes_total{kind="candidates",op="put",token="db-hta-s3-dummy"} 4.24856006e+08
+metricq_db_store_bytes_total{kind="candidates",op="range",token="db-hta-s3-dummy"} 80546
+metricq_db_store_bytes_total{kind="catalog",op="delete",token="db-hta-s3-dummy"} 0
+metricq_db_store_bytes_total{kind="catalog",op="put",token="db-hta-s3-dummy"} 6.056041552e+09
+metricq_db_store_bytes_total{kind="catalog",op="range",token="db-hta-s3-dummy"} 3.00698265e+09
+metricq_db_store_bytes_total{kind="data",op="delete",token="db-hta-s3-dummy"} 0
+metricq_db_store_bytes_total{kind="data",op="put",token="db-hta-s3-dummy"} 2.4830789943e+10
+metricq_db_store_bytes_total{kind="data",op="range",token="db-hta-s3-dummy"} 2.9449166218e+10
+metricq_db_store_bytes_total{kind="held",op="delete",token="db-hta-s3-dummy"} 0
+metricq_db_store_bytes_total{kind="held",op="put",token="db-hta-s3-dummy"} 2.111733957e+09
+metricq_db_store_bytes_total{kind="held",op="range",token="db-hta-s3-dummy"} 1.5235323e+07
+metricq_db_store_bytes_total{kind="held-state",op="delete",token="db-hta-s3-dummy"} 0
+metricq_db_store_bytes_total{kind="held-state",op="put",token="db-hta-s3-dummy"} 1.53173388e+08
+metricq_db_store_bytes_total{kind="held-state",op="range",token="db-hta-s3-dummy"} 113736
+metricq_db_store_bytes_total{kind="index",op="delete",token="db-hta-s3-dummy"} 0
+metricq_db_store_bytes_total{kind="index",op="put",token="db-hta-s3-dummy"} 9.750848607e+09
+metricq_db_store_bytes_total{kind="index",op="range",token="db-hta-s3-dummy"} 2.2230409426e+10
+metricq_db_store_bytes_total{kind="jobs",op="delete",token="db-hta-s3-dummy"} 0
+metricq_db_store_bytes_total{kind="jobs",op="put",token="db-hta-s3-dummy"} 4.75541297e+08
+metricq_db_store_bytes_total{kind="jobs",op="range",token="db-hta-s3-dummy"} 4.75541297e+08
+metricq_db_store_bytes_total{kind="manifest",op="get",token="db-hta-s3-dummy"} 2034
+metricq_db_store_bytes_total{kind="manifest",op="put",token="db-hta-s3-dummy"} 1.03393619e+08
+metricq_db_store_bytes_total{kind="roots",op="delete",token="db-hta-s3-dummy"} 0
+metricq_db_store_bytes_total{kind="roots",op="put",token="db-hta-s3-dummy"} 1.762034842e+09
+metricq_db_store_bytes_total{kind="roots",op="range",token="db-hta-s3-dummy"} 619889
+metricq_db_store_bytes_total{kind="state",op="delete",token="db-hta-s3-dummy"} 0
+metricq_db_store_bytes_total{kind="state",op="put",token="db-hta-s3-dummy"} 2.622950773e+09
+metricq_db_store_bytes_total{kind="state",op="range",token="db-hta-s3-dummy"} 201505
+metricq_db_store_bytes_total{kind="trash",op="delete",token="db-hta-s3-dummy"} 0
+metricq_db_store_bytes_total{kind="trash",op="put",token="db-hta-s3-dummy"} 1.605979e+07
+metricq_db_store_bytes_total{kind="trash",op="range",token="db-hta-s3-dummy"} 1.6257333e+07
+# HELP metricq_db_store_get_seconds Backend GET latency including failures.
+# TYPE metricq_db_store_get_seconds histogram
+metricq_db_store_get_seconds_bucket{token="db-hta-s3-dummy",le="0.0001"} 0
+metricq_db_store_get_seconds_bucket{token="db-hta-s3-dummy",le="0.0004"} 0
+metricq_db_store_get_seconds_bucket{token="db-hta-s3-dummy",le="0.0016"} 244223
+metricq_db_store_get_seconds_bucket{token="db-hta-s3-dummy",le="0.0064"} 3.10043e+06
+metricq_db_store_get_seconds_bucket{token="db-hta-s3-dummy",le="0.0256"} 3.157382e+06
+metricq_db_store_get_seconds_bucket{token="db-hta-s3-dummy",le="0.1024"} 3.186698e+06
+metricq_db_store_get_seconds_bucket{token="db-hta-s3-dummy",le="0.4096"} 3.201149e+06
+metricq_db_store_get_seconds_bucket{token="db-hta-s3-dummy",le="1.6384"} 3.202641e+06
+metricq_db_store_get_seconds_bucket{token="db-hta-s3-dummy",le="6.5536"} 3.202642e+06
+metricq_db_store_get_seconds_bucket{token="db-hta-s3-dummy",le="26.2144"} 3.202642e+06
+metricq_db_store_get_seconds_bucket{token="db-hta-s3-dummy",le="+Inf"} 3.202642e+06
+metricq_db_store_get_seconds_sum{token="db-hta-s3-dummy"} 13387.252706289853
+metricq_db_store_get_seconds_count{token="db-hta-s3-dummy"} 3.202642e+06
+# HELP metricq_db_store_manifest_bytes Size of the last published manifest.
+# TYPE metricq_db_store_manifest_bytes gauge
+metricq_db_store_manifest_bytes{token="db-hta-s3-dummy"} 2064
+# HELP metricq_db_store_put_seconds Backend PUT latency including failures.
+# TYPE metricq_db_store_put_seconds histogram
+metricq_db_store_put_seconds_bucket{token="db-hta-s3-dummy",le="0.0001"} 0
+metricq_db_store_put_seconds_bucket{token="db-hta-s3-dummy",le="0.0004"} 0
+metricq_db_store_put_seconds_bucket{token="db-hta-s3-dummy",le="0.0016"} 0
+metricq_db_store_put_seconds_bucket{token="db-hta-s3-dummy",le="0.0064"} 135928
+metricq_db_store_put_seconds_bucket{token="db-hta-s3-dummy",le="0.0256"} 280982
+metricq_db_store_put_seconds_bucket{token="db-hta-s3-dummy",le="0.1024"} 303592
+metricq_db_store_put_seconds_bucket{token="db-hta-s3-dummy",le="0.4096"} 306122
+metricq_db_store_put_seconds_bucket{token="db-hta-s3-dummy",le="1.6384"} 307830
+metricq_db_store_put_seconds_bucket{token="db-hta-s3-dummy",le="6.5536"} 307830
+metricq_db_store_put_seconds_bucket{token="db-hta-s3-dummy",le="26.2144"} 307830
+metricq_db_store_put_seconds_bucket{token="db-hta-s3-dummy",le="+Inf"} 307830
+metricq_db_store_put_seconds_sum{token="db-hta-s3-dummy"} 4355.4334137681
+metricq_db_store_put_seconds_count{token="db-hta-s3-dummy"} 307830
+# HELP metricq_db_store_requests_total Object store requests by operation and object kind.
+# TYPE metricq_db_store_requests_total counter
+metricq_db_store_requests_total{kind="candidates",op="delete",token="db-hta-s3-dummy"} 17139
+metricq_db_store_requests_total{kind="candidates",op="put",token="db-hta-s3-dummy"} 17019
+metricq_db_store_requests_total{kind="candidates",op="range",token="db-hta-s3-dummy"} 24
+metricq_db_store_requests_total{kind="catalog",op="delete",token="db-hta-s3-dummy"} 120826
+metricq_db_store_requests_total{kind="catalog",op="put",token="db-hta-s3-dummy"} 119125
+metricq_db_store_requests_total{kind="catalog",op="range",token="db-hta-s3-dummy"} 172941
+metricq_db_store_requests_total{kind="data",op="delete",token="db-hta-s3-dummy"} 20716
+metricq_db_store_requests_total{kind="data",op="put",token="db-hta-s3-dummy"} 20690
+metricq_db_store_requests_total{kind="data",op="range",token="db-hta-s3-dummy"} 155966
+metricq_db_store_requests_total{kind="held",op="delete",token="db-hta-s3-dummy"} 11104
+metricq_db_store_requests_total{kind="held",op="put",token="db-hta-s3-dummy"} 11124
+metricq_db_store_requests_total{kind="held",op="range",token="db-hta-s3-dummy"} 75
+metricq_db_store_requests_total{kind="held-state",op="delete",token="db-hta-s3-dummy"} 11126
+metricq_db_store_requests_total{kind="held-state",op="put",token="db-hta-s3-dummy"} 11124
+metricq_db_store_requests_total{kind="held-state",op="range",token="db-hta-s3-dummy"} 17
+metricq_db_store_requests_total{kind="index",op="delete",token="db-hta-s3-dummy"} 17157
+metricq_db_store_requests_total{kind="index",op="put",token="db-hta-s3-dummy"} 17019
+metricq_db_store_requests_total{kind="index",op="range",token="db-hta-s3-dummy"} 2.837519e+06
+metricq_db_store_requests_total{kind="jobs",op="delete",token="db-hta-s3-dummy"} 5989
+metricq_db_store_requests_total{kind="jobs",op="put",token="db-hta-s3-dummy"} 5894
+metricq_db_store_requests_total{kind="jobs",op="range",token="db-hta-s3-dummy"} 5894
+metricq_db_store_requests_total{kind="manifest",op="get",token="db-hta-s3-dummy"} 1
+metricq_db_store_requests_total{kind="manifest",op="put",token="db-hta-s3-dummy"} 47699
+metricq_db_store_requests_total{kind="roots",op="delete",token="db-hta-s3-dummy"} 17077
+metricq_db_store_requests_total{kind="roots",op="put",token="db-hta-s3-dummy"} 17019
+metricq_db_store_requests_total{kind="roots",op="range",token="db-hta-s3-dummy"} 6
+metricq_db_store_requests_total{kind="state",op="delete",token="db-hta-s3-dummy"} 11125
+metricq_db_store_requests_total{kind="state",op="put",token="db-hta-s3-dummy"} 11125
+metricq_db_store_requests_total{kind="state",op="range",token="db-hta-s3-dummy"} 3
+metricq_db_store_requests_total{kind="trash",op="delete",token="db-hta-s3-dummy"} 29990
+metricq_db_store_requests_total{kind="trash",op="put",token="db-hta-s3-dummy"} 29992
+metricq_db_store_requests_total{kind="trash",op="range",token="db-hta-s3-dummy"} 30196
+# HELP metricq_db_wal_bytes Current local WAL bytes.
+# TYPE metricq_db_wal_bytes gauge
+metricq_db_wal_bytes{token="db-hta-s3-dummy"} 628288
+# HELP metricq_db_wal_errors_total WAL write or fsync errors; restart is required.
+# TYPE metricq_db_wal_errors_total counter
+metricq_db_wal_errors_total{token="db-hta-s3-dummy"} 0
+# HELP metricq_db_wal_head_sequence Last fsynced WAL sequence.
+# TYPE metricq_db_wal_head_sequence gauge
+metricq_db_wal_head_sequence{token="db-hta-s3-dummy"} 2.901896195e+09
+# HELP metricq_db_wal_oldest_timestamp_seconds Receipt time of oldest uncheckpointed WAL frame, zero when empty.
+# TYPE metricq_db_wal_oldest_timestamp_seconds gauge
+metricq_db_wal_oldest_timestamp_seconds{token="db-hta-s3-dummy"} 1.7956088071034305e+09
+# HELP metricq_db_wal_pending_frames Durable WAL frames not yet checkpointed in object storage.
+# TYPE metricq_db_wal_pending_frames gauge
+metricq_db_wal_pending_frames{token="db-hta-s3-dummy"} 7293
+# HELP metricq_db_wal_pressure_ratio WAL bytes divided by high watermark.
+# TYPE metricq_db_wal_pressure_ratio gauge
+metricq_db_wal_pressure_ratio{token="db-hta-s3-dummy"} 0.009362220764160156
+# HELP metricq_db_wal_replayed_frames_total Replayed WAL frames after the object-store checkpoint.
+# TYPE metricq_db_wal_replayed_frames_total counter
+metricq_db_wal_replayed_frames_total{token="db-hta-s3-dummy"} 15107
+# HELP metricq_db_wal_segments Local WAL segment files, including the active one.
+# TYPE metricq_db_wal_segments gauge
+metricq_db_wal_segments{token="db-hta-s3-dummy"} 1
+# HELP metricq_db_wal_sync_seconds WAL write and fsync latency.
+# TYPE metricq_db_wal_sync_seconds histogram
+metricq_db_wal_sync_seconds_bucket{token="db-hta-s3-dummy",le="0.0001"} 0
+metricq_db_wal_sync_seconds_bucket{token="db-hta-s3-dummy",le="0.0004"} 0
+metricq_db_wal_sync_seconds_bucket{token="db-hta-s3-dummy",le="0.0016"} 0
+metricq_db_wal_sync_seconds_bucket{token="db-hta-s3-dummy",le="0.0064"} 2.452282e+06
+metricq_db_wal_sync_seconds_bucket{token="db-hta-s3-dummy",le="0.0256"} 8.632213e+06
+metricq_db_wal_sync_seconds_bucket{token="db-hta-s3-dummy",le="0.1024"} 8.633255e+06
+metricq_db_wal_sync_seconds_bucket{token="db-hta-s3-dummy",le="0.4096"} 8.63335e+06
+metricq_db_wal_sync_seconds_bucket{token="db-hta-s3-dummy",le="1.6384"} 8.633353e+06
+metricq_db_wal_sync_seconds_bucket{token="db-hta-s3-dummy",le="6.5536"} 8.633353e+06
+metricq_db_wal_sync_seconds_bucket{token="db-hta-s3-dummy",le="26.2144"} 8.633353e+06
+metricq_db_wal_sync_seconds_bucket{token="db-hta-s3-dummy",le="+Inf"} 8.633353e+06
+metricq_db_wal_sync_seconds_sum{token="db-hta-s3-dummy"} 57707.23880764636
+metricq_db_wal_sync_seconds_count{token="db-hta-s3-dummy"} 8.633353e+06
+# HELP process_cpu_seconds_total Total user and system CPU time spent in seconds.
+# TYPE process_cpu_seconds_total counter
+process_cpu_seconds_total{token="db-hta-s3-dummy"} 51391.24
+# HELP process_max_fds Maximum number of open file descriptors.
+# TYPE process_max_fds gauge
+process_max_fds{token="db-hta-s3-dummy"} 1.073741816e+09
+# HELP process_network_receive_bytes_total Number of bytes received by the process over the network.
+# TYPE process_network_receive_bytes_total counter
+process_network_receive_bytes_total{token="db-hta-s3-dummy"} 1.42183523351e+11
+# HELP process_network_transmit_bytes_total Number of bytes sent by the process over the network.
+# TYPE process_network_transmit_bytes_total counter
+process_network_transmit_bytes_total{token="db-hta-s3-dummy"} 6.6723000314e+10
+# HELP process_open_fds Number of open file descriptors.
+# TYPE process_open_fds gauge
+process_open_fds{token="db-hta-s3-dummy"} 17
+# HELP process_resident_memory_bytes Resident memory size in bytes.
+# TYPE process_resident_memory_bytes gauge
+process_resident_memory_bytes{token="db-hta-s3-dummy"} 8.30046208e+08
+# HELP process_start_time_seconds Start time of the process since unix epoch in seconds.
+# TYPE process_start_time_seconds gauge
+process_start_time_seconds{token="db-hta-s3-dummy"} 1.79509618586e+09
+# HELP process_virtual_memory_bytes Virtual memory size in bytes.
+# TYPE process_virtual_memory_bytes gauge
+process_virtual_memory_bytes{token="db-hta-s3-dummy"} 2.857263104e+09
+# HELP process_virtual_memory_max_bytes Maximum amount of virtual memory available in bytes.
+# TYPE process_virtual_memory_max_bytes gauge
+process_virtual_memory_max_bytes{token="db-hta-s3-dummy"} 1.8446744073709552e+19

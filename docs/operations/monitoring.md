@@ -134,6 +134,9 @@ This table is generated from `engine/metrics.go` by
 | `metricq_db_store_requests_total` | counter | op, kind | Object store requests by operation and object kind. |
 | **Metadata cache and index reads** | | | |
 | `metricq_db_index_page_reads_total` | counter | reader, source | Index page reads by purpose (query, tails, merge_select, fragment_select, repack_start, repack_walk, copy, publish, maintenance_edit, other: checkpoints and the rest) and where the page came from: local (the operation's own pages), cache (shared page cache) or store (a range GET). |
+| `metricq_db_index_written_bytes_total` | counter | cause, page | Encoded bytes of index pages written, by cause (checkpoint; compaction_data, a stream whose data blocks a job moved; compaction_relocation, a stream whose index pages a job only relocated) and page kind (leaf, inner). |
+| `metricq_db_index_written_entries_total` | counter | cause, page | Entries of the index pages written, by cause and page kind (see index_written_bytes_total). |
+| `metricq_db_index_written_pages_total` | counter | cause, page | Index pages written, by cause and page kind (see index_written_bytes_total). |
 | `metricq_db_metadata_cache_requests_total` | counter | kind, result | Decoded metadata cache lookups. |
 | **Storage state** | | | |
 | `metricq_db_storage_data_sections` | gauge |  | Contiguous runs of consecutive blocks of one stream within one object; range requests to read every stream in full. |

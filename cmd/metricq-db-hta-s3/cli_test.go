@@ -7,6 +7,7 @@ import (
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 )
 
 func env(values map[string]string) func(string) string {
@@ -38,7 +39,7 @@ func TestOptionsFromEnvironmentOnly(t *testing.T) {
 	o, err := parseOptions(nil, env(map[string]string{
 		"METRICQ_SERVER": "amqp://$USER@broker/", "METRICQ_TOKEN": "db-$USER", "METRICQ_S3_BUCKET": "b",
 		"METRICQ_S3_PATH_STYLE": "true", "METRICQ_WAL_DIR": "/data/wal", "METRICQ_VERBOSITY": "INFO", "USER": "alice",
-		"METRICQ_PPROF": "true",
+		"METRICQ_PPROF": "true", "METRICQ_HISTORY_CONCURRENCY": "48", "METRICQ_S3_GET_DELAY": "20ms",
 	}), io.Discard)
 	if err != nil {
 		t.Fatal(err)
@@ -46,6 +47,9 @@ func TestOptionsFromEnvironmentOnly(t *testing.T) {
 	c := o.config
 	if c.Server != "amqp://alice@broker/" || c.Token != "db-alice" || !c.S3.PathStyle || c.Engine.WALDirectory != "/data/wal" || o.verbosity != slog.LevelInfo || !c.Pprof {
 		t.Fatalf("%+v", c)
+	}
+	if c.History != 48 || c.S3.GetDelay != 20*time.Millisecond {
+		t.Fatalf("history concurrency %d, GET delay %v", c.History, c.S3.GetDelay)
 	}
 	if c.Listen != "127.0.0.1:9090" || c.Prefetch != 400 || c.Engine.HoldMaxAgeSeconds != 3600 {
 		t.Fatalf("defaults: %+v", c)
@@ -62,6 +66,8 @@ func TestOptionErrors(t *testing.T) {
 		{[]string{"--server", "amqp://x/"}, nil, "--s3-bucket"},
 		{[]string{"--server", "amqp://x/", "--s3-bucket", "b", "-v", "loud"}, nil, "log level"},
 		{[]string{"--server", "amqp://x/", "--s3-bucket", "b", "--ingest-prefetch", "many"}, nil, "--ingest-prefetch"},
+		{[]string{"--server", "amqp://x/", "--s3-bucket", "b", "--history-concurrency", "0"}, nil, "--history-concurrency"},
+		{[]string{"--server", "amqp://x/", "--s3-bucket", "b", "--s3-get-delay", "20"}, nil, "--s3-get-delay"},
 		{[]string{"--server", "amqp://x/", "--s3-bucket", "b", "extra"}, nil, "unexpected argument"},
 		{[]string{"--server", "amqp://x/", "--s3-bucket", "b", "--pprof", "maybe"}, nil, "--pprof"},
 	} {

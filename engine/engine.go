@@ -991,7 +991,7 @@ func (e *Engine) Flush(ctx context.Context) (err error) {
 			e.metrics.Bytes.Add(float64(dataPack.buf.Len()))
 			for i, update := range updates {
 				metric, level := streams[i].metric, streams[i].level
-				indexPack.metric, indexPack.level = metric, level
+				indexPack.metric, indexPack.level, indexPack.cause = metric, level, "checkpoint"
 				previous := next.Roots[metric][level]
 				root, appendErr := e.updateIndex(ctx, previous, update.items, indexPack, update.replaceTail)
 				if appendErr != nil {
@@ -1007,6 +1007,7 @@ func (e *Engine) Flush(ctx context.Context) (err error) {
 			if _, err = e.put(ctx, indexPack.key, indexPack.buf.Bytes(), &empty); err != nil {
 				return err
 			}
+			indexPack.countWrites(e.metrics)
 			e.metrics.Objects.Inc()
 			e.metrics.Bytes.Add(float64(indexPack.buf.Len()))
 			refDelta[dataPack.key] += dataPack.blocks

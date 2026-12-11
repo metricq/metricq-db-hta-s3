@@ -2,6 +2,7 @@ package engine
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"math"
 	"path"
@@ -304,6 +305,12 @@ func TestRepackCutsStreamsIntoFullObjects(t *testing.T) {
 		t.Logf("%s: sections in KiB %v", name, layout)
 	}
 	checkCatalog(t, e)
+	// Index page writes are counted by cause.
+	for _, cause := range []string{"checkpoint", "compaction_data"} {
+		if metricValue(t, e.metrics.IndexWrittenBytes.WithLabelValues(cause, "leaf")) == 0 {
+			t.Errorf("no index leaf bytes counted for %s", cause)
+		}
+	}
 	// Index page reads are counted by purpose.
 	for _, reader := range []string{"repack_start", "publish"} {
 		var n float64
@@ -473,5 +480,99 @@ func TestFailedJobDropsOnlyItsLayouts(t *testing.T) {
 	}
 	if n := metricValue(t, e.metrics.CompactionRepackLayoutDrops.WithLabelValues("job_failed")); n != 1 {
 		t.Fatalf("%v drops counted", n)
+	}
+}
+
+// Young index packs stay out of repacking: their pages are mostly rightmost
+// paths that later checkpoints replace. Once old enough they are repacked.
+func TestRepackLeavesYoungIndexPacks(t *testing.T) {
+	previousAge, previousWait := repackIndexMinAge, repackMergeWait
+	defer func() { repackIndexMinAge, repackMergeWait = previousAge, previousWait }()
+	repackMergeWait = 0
+	f := newHoldFixture(t)
+	for i := 0; i < 12; i++ {
+		f.ingest("x", 40)
+		f.ingest("y", 40)
+		f.now = f.now.Add(2 * time.Hour)
+		f.flush()
+	}
+	indexInputs := func() int {
+		options := f.e.options.CompactionOptions.defaults()
+		f.e.mu.Lock()
+		snapshot := &Engine{store: f.e.store, options: f.e.options, metrics: f.e.metrics, state: cloneMaintenanceManifest(f.e.committed), sharedNodes: f.e.sharedNodes, sharedCatalog: f.e.sharedCatalog, nodeReadLimit: repackNodeReads, catalogReadBudget: compactionCatalogBudget}
+		f.e.mu.Unlock()
+		f.e.repackCursor, f.e.repackStreamCursor = "", ""
+		inputs, _, err := f.e.selectRepack(f.ctx, snapshot, options, maxCompactionObjects, time.Now().UnixNano())
+		if err != nil {
+			t.Fatal(err)
+		}
+		n := 0
+		for _, b := range inputs {
+			if b.Index {
+				n++
+			}
+		}
+		return n
+	}
+	repackIndexMinAge = time.Hour
+	if n := indexInputs(); n != 0 {
+		t.Fatalf("young index packs selected: %d pages", n)
+	}
+	repackIndexMinAge = 0
+	if indexInputs() == 0 {
+		t.Fatal("old dirty index packs not selected")
+	}
+}
+
+// A checkpoint holds mu while it updates the layouts under layoutMu, so
+// planning must never wait for mu while it holds layoutMu: that deadlocked
+// ingestion, checkpoints and compaction on the development database.
+func TestRepackPlanDoesNotHoldLayoutLockForMu(t *testing.T) {
+	f := newHoldFixture(t)
+	for i := 0; i < 3; i++ {
+		f.ingest("x", maxDataBlockRecords)
+		f.now = f.now.Add(2 * time.Hour)
+		f.flush()
+	}
+	options := f.e.options.CompactionOptions.defaults()
+	f.e.mu.Lock()
+	snapshot := &Engine{store: f.e.store, options: f.e.options, metrics: f.e.metrics, state: cloneMaintenanceManifest(f.e.committed), sharedNodes: f.e.sharedNodes}
+	// Hold mu like a checkpoint committing, while a plan reads the stream.
+	done := make(chan error, 1)
+	go func() {
+		_, err := f.e.repackStreamPlan(f.ctx, snapshot, options, "x", 0)
+		done <- err
+	}()
+	time.Sleep(200 * time.Millisecond)
+	// The checkpoint now takes layoutMu: it must get it.
+	acquired := false
+	for deadline := time.Now().Add(time.Second); time.Now().Before(deadline); time.Sleep(10 * time.Millisecond) {
+		if f.e.layoutMu.TryLock() {
+			acquired = true
+			f.e.layoutMu.Unlock()
+			break
+		}
+	}
+	f.e.mu.Unlock()
+	if err := <-done; err != nil {
+		t.Fatal(err)
+	}
+	if !acquired {
+		t.Fatal("planning held layoutMu while waiting for mu")
+	}
+}
+
+// Publication may rewrite as many index pages as a job may read, which
+// grows with the job's block limit; beyond that it fails with errIndexBudget,
+// which shrinks later jobs like the catalog budget.
+func TestReplaceHistoricalPageBound(t *testing.T) {
+	e := &Engine{options: Options{CompactionOptions: CompactionOptions{JobMaxBlocks: 4096}}}
+	limit := e.options.CompactionOptions.defaults().jobIndexReads()
+	if limit <= 4096 {
+		t.Fatalf("bound %d does not grow with the job's block limit", limit)
+	}
+	pages := limit
+	if _, err := e.replaceHistorical(context.Background(), blob{}, nil, &pack{}, nil, &pages); !errors.Is(err, errIndexBudget) {
+		t.Fatalf("over the bound: %v", err)
 	}
 }

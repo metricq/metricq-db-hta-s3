@@ -14,6 +14,7 @@ type Metrics struct {
 	CompactionPhases                                                                        *prometheus.HistogramVec
 	MetadataCache                                                                           *prometheus.CounterVec
 	IndexPageReads                                                                          *prometheus.CounterVec
+	IndexWrittenBytes, IndexWrittenPages, IndexWrittenEntries                               *prometheus.CounterVec
 	CompactionRepackPlans                                                                   *prometheus.CounterVec
 	CompactionRepackLayoutDrops                                                             *prometheus.CounterVec
 	CatalogRebuilds                                                                         *prometheus.CounterVec
@@ -114,6 +115,9 @@ func NewMetrics(r prometheus.Registerer) *Metrics {
 		MetadataCache:               counterVec("metadata_cache_requests_total", "Decoded metadata cache lookups.", "kind", "result"),
 		CompactionRepackLayoutDrops: counterVec("compaction_repack_layout_drops_total", "Stream layouts of repack planning dropped, by reason: checkpoint_root (a checkpoint found another root), tail_replaced, prefix_moved, unknown_block, partial_section (a job moved blocks the layout cannot follow), overlap (an update left overlapping sections), run_mismatch (a run read differed), job_failed (a job taking blocks of the stream failed); snapshot_root counts plans whose snapshot root differed from the layout (not dropped).", "reason"),
 		CompactionRepackPlans:       counterVec("compaction_repack_plans_total", "Stream plans of repack selection: cached (stream unchanged since its last plan), layout (from the stream layout kept by checkpoints and jobs; reads only due runs) or read (the stream read from the index behind its full prefix).", "result"),
+		IndexWrittenBytes:           counterVec("index_written_bytes_total", "Encoded bytes of index pages written, by cause (checkpoint; compaction_data, a stream whose data blocks a job moved; compaction_relocation, a stream whose index pages a job only relocated) and page kind (leaf, inner).", "cause", "page"),
+		IndexWrittenPages:           counterVec("index_written_pages_total", "Index pages written, by cause and page kind (see index_written_bytes_total).", "cause", "page"),
+		IndexWrittenEntries:         counterVec("index_written_entries_total", "Entries of the index pages written, by cause and page kind (see index_written_bytes_total).", "cause", "page"),
 		IndexPageReads:              counterVec("index_page_reads_total", "Index page reads by purpose (query, tails, merge_select, fragment_select, repack_start, repack_walk, copy, publish, maintenance_edit, other: checkpoints and the rest) and where the page came from: local (the operation's own pages), cache (shared page cache) or store (a range GET).", "reader", "source"),
 		CatalogRebuilds:             counterVec("catalog_rebuilds_total", "Catalog or candidate tree updates that rewrote the whole tree into a fresh pack.", "tree"),
 		CatalogTreePacks:            gaugeVec("catalog_tree_packs", "Objects holding the pages of the catalog or candidate tree (inventories excluded).", "tree"),

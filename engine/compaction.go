@@ -1086,11 +1086,18 @@ func (e *Engine) copyJob(ctx context.Context, job CompactionJob) (map[blob]repla
 	return replacements, packs, nil
 }
 
-// Rewrites just the affected historical paths against the current roots.
+// errIndexBudget marks a job whose publication needs more index pages than
+// its bound allows; like errCatalogBudget, later jobs take fewer source
+// objects instead of failing again.
+var errIndexBudget = errors.New("compaction index page budget exceeded")
+
+// Rewrites just the affected historical paths against the current roots,
+// visiting at most as many pages as a job may read (jobIndexReads, which
+// grows with compaction_job_max_blocks).
 func (e *Engine) replaceHistorical(ctx context.Context, root blob, replacements map[blob]replacement, p *pack, used map[blob]bool, pages *int) ([]indexEntry, error) {
 	*pages++
-	if *pages > 4096 {
-		return nil, fmt.Errorf("compaction index page budget exceeded")
+	if *pages > e.options.CompactionOptions.defaults().jobIndexReads() {
+		return nil, errIndexBudget
 	}
 	n, err := e.readNode(ctx, root)
 	if err != nil {
@@ -1296,6 +1303,12 @@ func (e *Engine) prepareCompaction(ctx context.Context, job CompactionJob, repla
 		return manifest{}, err
 	}
 	pages := 0
+	movedData := make(map[string]bool)
+	for _, input := range job.Inputs {
+		if !input.Index {
+			movedData[streamKey(input.Metric, input.Level)] = true
+		}
+	}
 	for metric, levels := range affected {
 		copied := make(map[int64]blob, len(next.Roots[metric]))
 		for level, ref := range next.Roots[metric] {
@@ -1307,7 +1320,10 @@ func (e *Engine) prepareCompaction(ctx context.Context, job CompactionJob, repla
 		}
 		next.rootDirty[metric] = true
 		for level, repl := range levels {
-			p.metric, p.level = metric, level
+			p.metric, p.level, p.cause = metric, level, "compaction_relocation"
+			if movedData[streamKey(metric, level)] {
+				p.cause = "compaction_data"
+			}
 			edges, err := e.replaceHistorical(ctx, next.Roots[metric][level], repl, p, used, &pages)
 			if err != nil {
 				return manifest{}, err
@@ -1341,6 +1357,7 @@ func (e *Engine) prepareCompaction(ctx context.Context, job CompactionJob, repla
 			return manifest{}, err
 		}
 		e.metrics.CompactionWriteBytes.Add(float64(p.buf.Len()))
+		p.countWrites(e.metrics)
 		if e.sharedNodes != nil {
 			for ref, node := range p.nodes {
 				e.sharedNodes.add(ref, node)
@@ -1743,8 +1760,8 @@ func (e *Engine) CompactOnce(ctx context.Context) error {
 		e.updateTailMetrics(e.state)
 		e.mu.Unlock()
 	}
-	// Publication needed more catalog metadata than allowed: use fewer source
-	// objects next time. A job over two objects always fits, so this converges;
+	// Publication needed more catalog metadata or index pages than allowed:
+	// use fewer source objects next time. A job over two objects always fits, so this converges;
 	// successful jobs let the limit grow back slowly, since each failed attempt
 	// wastes a copied job.
 	e.mu.Lock()
@@ -1752,7 +1769,7 @@ func (e *Engine) CompactOnce(ctx context.Context) error {
 	if limit <= 0 {
 		limit = maxCompactionObjects
 	}
-	budgetExceeded := errors.Is(err, errCatalogBudget)
+	budgetExceeded := errors.Is(err, errCatalogBudget) || errors.Is(err, errIndexBudget)
 	if budgetExceeded {
 		e.compactionObjectLimit = max(limit/2, 2)
 		e.compactionScanMore = true

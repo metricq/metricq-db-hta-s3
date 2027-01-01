@@ -6,7 +6,7 @@
 
 # The Go version is a literal tag so that Dependabot (docker ecosystem) can bump it;
 # keep it at or above the go directive of go.mod.
-FROM golang:1.26 AS build
+FROM golang:1.27 AS build
 WORKDIR /src
 COPY go.mod go.sum ./
 RUN go mod download
